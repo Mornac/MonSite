@@ -10,7 +10,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { useBlogs } from '@/lib/hooks/useBlogs';
+import { useBlogs } from '@/lib/hooks/useBlog';
 
 export default function BlogSectionCarousel() {
   const { blogs, loading, error } = useBlogs(5);
