@@ -181,6 +181,7 @@ function CarouselPrevious({
 
   return (
     <Button
+      asChild
       data-slot="carousel-previous"
       variant={variant}
       size={size}
@@ -191,12 +192,17 @@ function CarouselPrevious({
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
       {...props}
     >
-      <ArrowLeft />
-      <span className="sr-only">Previous slide</span>
+      <button
+        type="button"
+        disabled={!canScrollPrev}
+        onClick={scrollPrev}
+        className="flex size-full items-center justify-center"
+      >
+        <ArrowLeft />
+        <span className="sr-only">Previous slide</span>
+      </button>
     </Button>
   )
 }
@@ -211,6 +217,7 @@ function CarouselNext({
 
   return (
     <Button
+      asChild
       data-slot="carousel-next"
       variant={variant}
       size={size}
@@ -221,12 +228,17 @@ function CarouselNext({
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
         className
       )}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
       {...props}
     >
-      <ArrowRight />
-      <span className="sr-only">Next slide</span>
+      <button
+        type="button"
+        disabled={!canScrollNext}
+        onClick={scrollNext}
+        className="flex size-full items-center justify-center"
+      >
+        <ArrowRight />
+        <span className="sr-only">Next slide</span>
+      </button>
     </Button>
   )
 }

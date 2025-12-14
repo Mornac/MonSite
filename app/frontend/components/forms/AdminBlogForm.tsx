@@ -1,11 +1,13 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import {Button} from '../uiStyled/button';
 import {cn} from '@/lib/utils/cn';
 import {uploadFile} from '@/lib/api/upload';
-import { createBlog, CreateBlogDto } from '@/lib/api/blog';
+import {createBlog, CreateBlogDto} from '@/lib/api/blog';
 import {useRouter} from 'next/navigation';
+import {apiUrl} from '@/lib/api/url';
 
 interface AdminBlogFormProps {
   onCreated?: () => void;
@@ -74,7 +76,6 @@ export default function AdminBlogForm({onCreated}: AdminBlogFormProps) {
     setLoading(true);
 
     try {
-      const API_BASE_URL = 'http://localhost:3001';
       let mediaUrl: string | undefined;
       let mediaType: 'IMAGE' | 'VIDEO' | undefined;
       let coverImageUrl: string | undefined;
@@ -83,7 +84,7 @@ export default function AdminBlogForm({onCreated}: AdminBlogFormProps) {
         const uploaded = await uploadFile(file);
         mediaUrl = uploaded.url.startsWith('http')
           ? uploaded.url
-          : `${API_BASE_URL}${uploaded.url}`;
+          : apiUrl(uploaded.url);
         mediaType = uploaded.mimeType.startsWith('video') ? 'VIDEO' : 'IMAGE';
       }
 
@@ -91,7 +92,7 @@ export default function AdminBlogForm({onCreated}: AdminBlogFormProps) {
         const uploadedCover = await uploadFile(coverFile);
         coverImageUrl = uploadedCover.url.startsWith('http')
           ? uploadedCover.url
-          : `${API_BASE_URL}${uploadedCover.url}`;
+          : apiUrl(uploadedCover.url);
       } else if (mediaType === 'IMAGE') {
         coverImageUrl = mediaUrl;
       }
@@ -130,14 +131,6 @@ export default function AdminBlogForm({onCreated}: AdminBlogFormProps) {
       setLoading(false);
     }
   };
-
-  // stylized file input handler
-  const handleChooseFile =
-    (setter: (f: File | null) => void) =>
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const chosen = e.target.files?.[0] ?? null;
-      setter(chosen);
-    };
 
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
@@ -201,9 +194,12 @@ export default function AdminBlogForm({onCreated}: AdminBlogFormProps) {
               />
             ) : (
               // image preview: same sizing
-              <img
+              <Image
                 src={previewUrl}
                 alt="Preview"
+                width={256}
+                height={128}
+                unoptimized
                 className="max-h-32 w-auto rounded-md object-contain shadow-sm border"
               />
             )}
@@ -233,9 +229,12 @@ export default function AdminBlogForm({onCreated}: AdminBlogFormProps) {
 
           {coverPreviewUrl ? (
             <div className="mt-2 w-full flex">
-              <img
+              <Image
                 src={coverPreviewUrl}
                 alt="Cover Preview"
+                width={256}
+                height={128}
+                unoptimized
                 className="max-h-32 w-auto rounded-md object-contain shadow-sm border"
               />
             </div>

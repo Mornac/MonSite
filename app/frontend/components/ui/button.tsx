@@ -34,32 +34,56 @@ const buttonVariants = cva(
   }
 );
 
-interface ButtonProps
-  extends React.ComponentProps<'button'>,
-    VariantProps<typeof buttonVariants> {
+type ButtonProps = VariantProps<typeof buttonVariants> & {
   asChild?: boolean;
-  href?: string; // ajout pour support des liens
-}
+} & (
+  | (React.ButtonHTMLAttributes<HTMLButtonElement> & {href?: undefined})
+  | (React.AnchorHTMLAttributes<HTMLAnchorElement> & {href: string})
+);
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  href,
-  ...props
-}: ButtonProps) {
-  // If href is used button is an <a>
-  const Comp = href ? 'a' : asChild ? Slot : 'button';
+const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
+  (props, forwardedRef) => {
+    const {
+      className,
+      variant,
+      size,
+      asChild = false,
+      href,
+      children,
+      ...rest
+    } = props;
+    const classes = cn(buttonVariants({variant, size, className}));
 
-  return (
-    <Comp
-      data-slot="button"
-      className={cn(buttonVariants({variant, size, className}))}
-      {...(href ? {href} : {})}
-      {...props}
-    />
-  );
-}
+    if (href) {
+      const anchorProps = rest as React.AnchorHTMLAttributes<HTMLAnchorElement>;
+      return (
+        <a
+          data-slot="button"
+          className={classes}
+          href={href}
+          ref={forwardedRef as React.Ref<HTMLAnchorElement>}
+          {...anchorProps}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    const Comp = asChild ? Slot : 'button';
+    const buttonProps = rest as React.ButtonHTMLAttributes<HTMLButtonElement>;
+
+    return (
+      <Comp
+        data-slot="button"
+        className={classes}
+        ref={forwardedRef as React.Ref<HTMLButtonElement>}
+        {...buttonProps}
+      >
+        {children}
+      </Comp>
+    );
+  },
+);
+Button.displayName = 'Button';
 
 export {Button, buttonVariants};

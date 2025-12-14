@@ -1,4 +1,4 @@
-// lib/api/actions.ts
+import {getBrowserApiBase} from './url';
 
 export interface CreateActionDto {
   title: string;
@@ -18,7 +18,7 @@ export interface ActionDto {
   updatedAt?: string;
 }
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = getBrowserApiBase();
 
 // create
 export async function createAction(action: CreateActionDto) {

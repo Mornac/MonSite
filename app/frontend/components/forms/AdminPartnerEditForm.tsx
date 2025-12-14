@@ -6,6 +6,7 @@ import {Button} from '../uiStyled/button';
 import {uploadFile} from '@/lib/api/upload';
 import {updatePartner, PartnerDto, CreatePartnerDto} from '@/lib/api/partners';
 import toast from 'react-hot-toast';
+import {apiUrl} from '@/lib/api/url';
 
 interface AdminPartnerEditFormProps {
   partner: PartnerDto;
@@ -43,7 +44,9 @@ export default function AdminPartnerEditForm({
       let logoUrl = partner.logoUrl;
       if (file) {
         const uploaded = await uploadFile(file);
-        logoUrl = uploaded.url;
+        logoUrl = uploaded.url.startsWith('http')
+          ? uploaded.url
+          : apiUrl(uploaded.url);
       }
 
       const updateData: CreatePartnerDto = {

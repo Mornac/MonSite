@@ -9,7 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { useTestimonials } from '@/lib/hooks/usePendingTestimonialsCount';
+import {useTestimonials} from '@/lib/hooks/useTestimonials';
 
 export default function TestimonialSectionCarousel() {
   const { testimonials, loading, error } = useTestimonials(5);
@@ -38,9 +38,11 @@ export default function TestimonialSectionCarousel() {
                 <div className="p-4">
                   <Card className="bg-[var(--color-surface)] shadow-md rounded-2xl overflow-hidden">
                     <CardContent className="p-6">
-                      <p className="text-[var(--color-text-light)] mb-4">{t.content}</p>
+                      <p className="text-[var(--color-text-light)] mb-4">
+                        {t.content}
+                      </p>
                       <h3 className="text-lg font-semibold text-[var(--color-text)]">
-                        {t.author}
+                        {t.authorName || 'Témoin anonyme'}
                       </h3>
                     </CardContent>
                   </Card>
