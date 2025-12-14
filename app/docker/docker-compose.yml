@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   db:
     image: postgres:15
@@ -21,18 +19,47 @@ services:
     container_name: zafira_backend
     depends_on:
       - db
+    restart: unless-stopped
+    env_file:
+      - ./.env
+      - ../backend/.env
     environment:
       DATABASE_URL: ${DATABASE_URL}
+      NODE_ENV: production
     ports:
       - "3001:3001"
-      - "5555:5555" #prisma studio
+      - "5555:5555" # prisma studio
+    command:
+      - sh
+      - -c
+      - "npx prisma migrate deploy && npm run start:prod"
+
+  backend-debug:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: zafira_backend_debug
+    depends_on:
+      - db
+    profiles:
+      - debug
+    restart: unless-stopped
+    env_file:
+      - ./.env
+      - ../backend/.env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      NODE_ENV: development
+    ports:
+      - "3001:3001"
+      - "5555:5555" # prisma studio
     volumes:
       - ../backend:/app
       - /app/node_modules
     command:
-    - sh
-    - -c
-    - "npx prisma migrate deploy && npx prisma db seed && npm run start:dev"
+      - sh
+      - -c
+      - "npx prisma migrate deploy && npx prisma db seed && npm run start:dev"
 
   frontend:
     build:
@@ -41,15 +68,13 @@ services:
     container_name: zafira_frontend
     depends_on:
       - backend
+    restart: unless-stopped
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
       NEXT_PUBLIC_API_BASE: ${NEXT_PUBLIC_API_BASE}
       NEXT_PUBLIC_BASE_URL: ${NEXT_PUBLIC_BASE_URL}
     ports:
       - "3000:3000"
-    volumes:
-      - ../frontend:/app
-      - /app/node_modules
     command:
       - sh
       - -c
