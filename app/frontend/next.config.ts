@@ -1,6 +1,10 @@
 import type {NextConfig} from 'next';
+import type {RemotePattern} from 'next/dist/shared/lib/image-config';
 
-const uploadPatterns = [
+const uploadPatterns: Array<
+  Required<Pick<RemotePattern, 'protocol' | 'hostname' | 'pathname'>> &
+    Partial<Pick<RemotePattern, 'port'>>
+> = [
   {
     protocol: 'http',
     hostname: 'localhost',
@@ -14,8 +18,12 @@ if (process.env.NEXT_PUBLIC_API_BASE) {
     const url = new URL(process.env.NEXT_PUBLIC_API_BASE);
     const basePath = url.pathname.replace(/\/$/, '');
     const prefix = basePath && basePath !== '/' ? basePath : '';
+    const protocol = url.protocol.replace(':', '');
+    if (protocol !== 'http' && protocol !== 'https') {
+      throw new Error('Unsupported protocol');
+    }
     uploadPatterns.push({
-      protocol: url.protocol.replace(':', ''),
+      protocol,
       hostname: url.hostname,
       port: url.port || undefined,
       pathname: `${prefix}/uploads/**`,
