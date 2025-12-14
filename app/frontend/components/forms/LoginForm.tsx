@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {Button} from '../uiStyled/button';
+import {Button} from '../ui/button';
 import {cn} from '@/lib/utils/cn';
 import Image from 'next/image';
 import GoogleLogo from '/public/google.svg';
@@ -114,8 +114,7 @@ export default function LoginForm({closeModal}: LoginFormProps) {
       {/* Google connect */}
       <Button
         type="button"
-        variant="outline"
-        className="w-full flex items-center justify-center gap-2"
+        variant="jaune"
         onClick={handleGoogleLogin}
       >
         <Image src={GoogleLogo} alt="Google Logo" width={24} height={24} />

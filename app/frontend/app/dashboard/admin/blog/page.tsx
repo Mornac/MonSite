@@ -3,7 +3,7 @@
 import React, {useEffect, useState} from 'react';
 import AdminBlogForm from '@/components/forms/AdminBlogForm';
 import {getBlogs, patchBlog, deleteBlog, BlogDto} from '@/lib/api/blog';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import AdminBlogEditModal from '@/components/dashboard/adminBlogEditModal';
 import Image from 'next/image';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';

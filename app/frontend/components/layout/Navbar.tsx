@@ -7,6 +7,16 @@ import LoginDialog from '../uiStyled/LoginDialog';
 import UserMenuDialog from '../uiStyled/UserMenuDialog';
 import {usePathname, useRouter} from 'next/navigation';
 
+const NAV_LINKS: Array<{label: string; section: string}> = [
+  {label: 'Accueil', section: 'home'},
+  {label: 'À propos', section: 'mission'},
+  {label: 'Actions', section: 'actions'},
+  {label: 'Actualités', section: 'blog'},
+  {label: 'FAQ', section: 'faq'},
+  {label: 'Dons', section: 'participation'},
+  {label: 'Remerciements', section: 'remerciements'},
+];
+
 export default function Navbar() {
   const {user} = useAuth();
   const pathname = usePathname();
@@ -22,15 +32,15 @@ export default function Navbar() {
   };
 
   const handleNavigation = (sectionId: string) => {
+    const selector = sectionId.startsWith('#') ? sectionId : `#${sectionId}`;
     if (pathname === '/') {
-      const element = document.querySelector(sectionId);
+      const element = document.querySelector(selector);
       if (element) {
         element.scrollIntoView({behavior: 'smooth'});
+        return;
       }
-    } else {
-      // Redirige vers la page d'accueil avec l’ancre
-      router.push(`/${sectionId}`);
     }
+    router.push(`/${selector}`);
   };
 
   return (
@@ -47,48 +57,15 @@ export default function Navbar() {
 
       {/* Desktop navigation */}
       <div className="hidden md:flex items-center gap-6">
-        <button
-          onClick={() => handleNavigation('#hero')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          Accueil
-        </button>
-        <button
-          onClick={() => handleNavigation('#mission')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          À propos
-        </button>
-        <button
-          onClick={() => handleNavigation('#actions')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          Actions
-        </button>
-        <button
-          onClick={() => handleNavigation('#blog')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          Actualités
-        </button>
-        <button
-          onClick={() => handleNavigation('#faq')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          FAQ
-        </button>
-        <button
-          onClick={() => handleNavigation('#participation')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          Dons
-        </button>
-                <button
-          onClick={() => handleNavigation('#remerciements')}
-          className="text-text hover:text-primary transition-colors"
-        >
-          Remerciements
-        </button>
+        {NAV_LINKS.map(({label, section}) => (
+          <button
+            key={section}
+            onClick={() => handleNavigation(section)}
+            className="text-text hover:text-primary transition-colors"
+          >
+            {label}
+          </button>
+        ))}
         {renderUserSection()}
       </div>
 

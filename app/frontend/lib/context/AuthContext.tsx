@@ -14,7 +14,7 @@ interface User {
   id: string;
   email: string;
   role: string;
-  firstName: string;
+  firstName?: string | null;
 }
 
 interface AuthContextType {
@@ -26,7 +26,7 @@ interface AuthContextType {
     email: string;
     password: string;
   }) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   loginWithGoogle: () => void;
 }
 
@@ -38,15 +38,21 @@ export const AuthProvider = ({children}: {children: ReactNode}) => {
 
   // Check if cookie exist and keep data when loading
   useEffect(() => {
+    let isMounted = true;
     async function fetchUser() {
       try {
         const res = await authApi.fetchUser();
-        setUser(res.user);
+        if (isMounted) {
+          setUser(res?.user ?? null);
+        }
       } catch {
-        setUser(null);
+        if (isMounted) setUser(null);
       }
     }
     fetchUser();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const login = async (credentials: {email: string; password: string}) => {
@@ -64,15 +70,15 @@ export const AuthProvider = ({children}: {children: ReactNode}) => {
     setUser(data.user);
   };
 
-const logout = async () => {
-  try {
-    await authApi.logout();
-    setUser(null);
-    router.push('/');
-  } catch (err) {
-    console.error('Logout failed', err);
-  }
-};
+  const logout = async () => {
+    try {
+      await authApi.logout();
+      setUser(null);
+      router.push('/');
+    } catch (err) {
+      console.error('Logout failed', err);
+    }
+  };
 
   const loginWithGoogle = () => {
     authApi.loginWithGoogle();

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { getUsers, deleteUser, UserDto } from '@/lib/api/user';
-import { Button } from '@/components/uiStyled/button';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/uiStyled/badge';
 import toast from 'react-hot-toast';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';

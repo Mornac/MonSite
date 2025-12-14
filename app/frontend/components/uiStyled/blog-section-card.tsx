@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import BlogSectionButton from '../uiStyled/blog-section-button';
+import SafeImage from '@/components/uiStyled/SafeImage';
 
 interface BlogCardProps {
   title: string;
@@ -20,8 +20,8 @@ export default function BlogSectionCard({
   return (
     <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col">
       {/* Image */}
-      <Image
-        src={image}
+      <SafeImage
+        src={image || '/images/placeholder.jpg'}
         alt={title}
         width={400}
         height={250}
@@ -40,4 +40,3 @@ export default function BlogSectionCard({
     </div>
   );
 }
-

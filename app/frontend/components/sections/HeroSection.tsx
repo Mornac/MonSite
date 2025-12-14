@@ -1,6 +1,6 @@
 'use client';
 import {motion} from 'framer-motion';
-import {Button} from '../uiStyled/button';
+import {Button} from '../ui/button';
 import Image from 'next/image';
 
 export default function HeroSection() {

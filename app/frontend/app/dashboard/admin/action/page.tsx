@@ -9,7 +9,7 @@ import {
   deleteAction,
   ActionDto,
 } from '@/lib/api/actions';
-import { Button } from '@/components/uiStyled/button';
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';
 

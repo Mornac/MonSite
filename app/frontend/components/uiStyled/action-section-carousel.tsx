@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/carousel';
 import {getActions, ActionDto} from '@/lib/api/actions';
 import Image from 'next/image';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import Link from 'next/link';
 
 interface ActionSectionCarouselProps {

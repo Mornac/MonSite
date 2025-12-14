@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import { getActionById, ActionDto } from '@/lib/api/actions';
-import Image from 'next/image';
+import {useEffect, useState} from 'react';
+import {useParams, useRouter} from 'next/navigation';
+import {getActionById, ActionDto} from '@/lib/api/actions';
+import SafeImage from '@/components/uiStyled/SafeImage';
 import BlogSectionButton from '@/components/uiStyled/blog-section-button';
 
 export default function ActionDetailPage() {
@@ -64,12 +64,13 @@ export default function ActionDetailPage() {
       <div className="bg-white rounded-2xl shadow-lg w-full max-w-4xl overflow-hidden">
         {/* Conteneur pour image, avec ratio fixe pour garder la netteté */}
         <div className="w-full h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] relative">
-          <Image
+          <SafeImage
             src={action.imageUrl || '/images/placeholder.jpg'}
             alt={action.title}
             fill
-            style={{ objectFit: 'contain', objectPosition: 'center' }}
+            style={{objectFit: 'contain', objectPosition: 'center'}}
             priority
+            unoptimized
           />
         </div>
 

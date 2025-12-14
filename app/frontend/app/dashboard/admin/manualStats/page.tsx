@@ -2,7 +2,7 @@
 
 import React, {useState} from 'react';
 import {useManualStats} from '@/lib/hooks/useManualStats';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';
 import AddEntryModal from '@/components/uiStyled/manualStatModalIncrement';
 

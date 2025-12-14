@@ -1,6 +1,6 @@
 import {getBlogBySlug} from '@/lib/api/blog';
 import {notFound} from 'next/navigation';
-import Image from 'next/image';
+import SafeImage from '@/components/uiStyled/SafeImage';
 
 interface BlogSlugPageProps {
   params: Promise<{slug: string}>;
@@ -105,13 +105,14 @@ export default async function BlogSlugPage({params}: BlogSlugPageProps) {
                 className="w-full max-h-[400px] sm:max-h-[600px] object-cover rounded-lg"
               />
             ) : (
-              <Image
+              <SafeImage
                 src={mediaUrl as string}
                 alt={blog.title}
                 width={1200}
                 height={600}
                 className="w-full max-h-[400px] sm:max-h-[600px] object-cover rounded-lg"
                 priority={false}
+                unoptimized
               />
             )}
           </div>

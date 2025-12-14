@@ -4,7 +4,7 @@ import React, {useEffect, useState} from 'react';
 import AdminPartnerForm from '@/components/forms/AdminPartnerForm';
 import {getPartners, deletePartner, PartnerDto} from '@/lib/api/partners';
 import AdminPartnerEditModal from '@/components/dashboard/AdminPartnerEditModal';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import Image from 'next/image';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';
 import toast from 'react-hot-toast';

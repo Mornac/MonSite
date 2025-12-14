@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import BlogSectionButton from '@/components/uiStyled/blog-section-button';
+import SafeImage from '@/components/uiStyled/SafeImage';
 
 interface ActionCardProps {
   title: string;
@@ -21,8 +21,8 @@ export default function ActionSectionCard({
     <div className="bg-white rounded-2xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col w-[360px] min-h-[520px]">
       {/* Image fixe */}
       <div className="relative w-full h-56">
-        <Image
-          src={image}
+        <SafeImage
+          src={image || '/images/placeholder.jpg'}
           alt={title}
           fill
           className="object-cover rounded-t-2xl"

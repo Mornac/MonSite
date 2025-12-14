@@ -8,7 +8,7 @@ import {
   DialogClose,
   DialogTitle,
 } from './dialog';
-import {Button} from './button';
+import {Button} from '@/components/ui/button';
 import LoginForm from '../forms/LoginForm';
 import {useAuth} from '@/lib/hooks/useAuth';
 

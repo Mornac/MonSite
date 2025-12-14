@@ -2,15 +2,40 @@ import {getBrowserApiBase, apiUrl} from './url';
 
 const API_BASE = getBrowserApiBase();
 
-export async function login(credentials: {email: string; password: string}) {
+export interface AuthUserDto {
+  id: string;
+  email: string;
+  role: string;
+  firstName?: string | null;
+}
+
+export interface AuthResponse {
+  user: AuthUserDto;
+  access_token?: string;
+}
+
+async function handleJson<T>(res: Response): Promise<T> {
+  const data = (await res.json().catch(() => null)) as T | null;
+  if (!res.ok) {
+    throw new Error(
+      (data as {message?: string} | null)?.message ?? 'Unexpected auth error'
+    );
+  }
+  if (!data) throw new Error('Réponse vide du serveur');
+  return data;
+}
+
+export async function login(credentials: {
+  email: string;
+  password: string;
+}): Promise<AuthResponse> {
   const res = await fetch(`${API_BASE}/auth/login`, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     credentials: 'include',
     body: JSON.stringify(credentials),
   });
-  if (!res.ok) throw new Error('Login failed');
-  return res.json();
+  return handleJson<AuthResponse>(res);
 }
 
 export async function register(payload: {
@@ -18,7 +43,7 @@ export async function register(payload: {
   lastname: string;
   email: string;
   password: string;
-}) {
+}): Promise<AuthResponse> {
   const res = await fetch(`${API_BASE}/auth/register`, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -29,37 +54,32 @@ export async function register(payload: {
       lastName: payload.lastname,
     }),
   });
-  if (!res.ok) throw new Error('Erreur register');
-  return res.json();
+  return handleJson<AuthResponse>(res);
 }
 
-export async function loginWithGoogle() {
-  window.location.href = apiUrl('auth/google');
-}
-
-export async function fetchUser() {
+export async function fetchUser(): Promise<AuthResponse | null> {
   const res = await fetch(`${API_BASE}/auth/me`, {
     method: 'GET',
     credentials: 'include',
   });
 
   if (!res.ok) {
-    return
+    return null;
   }
 
-  const data = await res.json();
-  console.log('✅ fetchUser success:', data);
+  const data = (await res.json().catch(() => null)) as AuthResponse | null;
   return data;
 }
 
-
-export async function logout() {
+export async function logout(): Promise<void> {
   const res = await fetch(`${API_BASE}/auth/logout`, {
     method: 'POST',
     credentials: 'include',
   });
 
   if (!res.ok) throw new Error('Logout failed');
+}
 
-  return res.json();
+export function loginWithGoogle() {
+  window.location.href = apiUrl('auth/google');
 }

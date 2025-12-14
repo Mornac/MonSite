@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import BlogSectionCard from '../uiStyled/blog-section-card';
-import { Button } from '@/components/uiStyled/button';
+import { Button } from '@/components/ui/button';
 import { getPublishedBlogs, BlogDto } from '@/lib/api/blog';
 
 export default function BlogSection() {
@@ -13,10 +13,6 @@ export default function BlogSection() {
   useEffect(() => {
     async function fetchBlogs() {
       try {
-        const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_BASE}/blogs?limit=3`
-        );
-        if (!res.ok) throw new Error('Erreur de récupération des articles');
         const data = await getPublishedBlogs(false);
         setBlogs(data.slice(0, 3));
       } catch (err) {

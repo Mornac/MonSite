@@ -1,3 +1,5 @@
+import {getBrowserApiBase, getServerApiBase} from './url';
+
 // types/stats.ts
 export interface DailyVisitDto {
   id: number;
@@ -21,9 +23,7 @@ export interface UsersCountDto {
 }
 
 export function getApiBase(ssr = false) {
-  return ssr
-    ? process.env.API_BASE_SSR
-    : process.env.NEXT_PUBLIC_API_BASE;
+  return ssr ? getServerApiBase() : getBrowserApiBase();
 }
 
 // ------------------ Fonctions API sécurisées ------------------

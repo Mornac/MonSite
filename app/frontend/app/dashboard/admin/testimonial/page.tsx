@@ -10,7 +10,7 @@ import {
   deleteTestimonial,
   TestimonialDto,
 } from '@/lib/api/testimonials';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';
 
 export default function AdminTestimonialDashboardPage() {

@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {Button} from '../uiStyled/button';
+import {Button} from '../ui/button';
 import {cn} from '@/lib/utils/cn';
 import { useAuth } from '@/lib/hooks/useAuth';
 import {useRouter} from 'next/navigation';
