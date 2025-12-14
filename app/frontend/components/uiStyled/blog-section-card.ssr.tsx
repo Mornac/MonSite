@@ -5,7 +5,9 @@ import BlogSectionButton from '../uiStyled/blog-section-button.ssr';
 interface BlogCardProps {
   title: string;
   excerpt: string;
-  image: string;
+  image?: string | null;
+  mediaUrl?: string | null;
+  mediaType?: 'IMAGE' | 'VIDEO' | null;
   link: string;
 }
 
@@ -13,19 +15,35 @@ export default function BlogSectionCard({
   title,
   excerpt,
   image,
+  mediaUrl,
+  mediaType,
   link,
 }: BlogCardProps) {
+  const normalizedImage =
+    image || (mediaType && mediaType !== 'VIDEO' ? mediaUrl : null);
+  const showVideo = !image && mediaType === 'VIDEO' && mediaUrl;
+
   return (
     <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col">
-      {/* Image au-dessus */}
-      <div className="w-full h-56 relative">
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className="object-cover rounded-t-2xl"
-          unoptimized
-        />
+      {/* Media */}
+      <div className="w-full h-56 relative bg-black">
+        {showVideo ? (
+          <video
+            src={mediaUrl ?? undefined}
+            className="w-full h-full object-cover"
+            controls
+            playsInline
+            preload="metadata"
+          />
+        ) : (
+          <Image
+            src={normalizedImage || '/images/placeholder.jpg'}
+            alt={title}
+            fill
+            className="object-cover rounded-t-2xl"
+            unoptimized
+          />
+        )}
       </div>
 
       {/* Contenu centré */}

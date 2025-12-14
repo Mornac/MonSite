@@ -55,9 +55,10 @@ export default function BlogSection() {
                     excerpt={blog.excerpt ?? ''}
                     image={
                       blog.coverImageUrl ||
-                      blog.mediaUrl ||
-                      '/images/placeholder.jpg'
+                      (blog.mediaType !== 'VIDEO' ? blog.mediaUrl : null)
                     }
+                    mediaUrl={blog.mediaUrl ?? undefined}
+                    mediaType={blog.mediaType}
                     link={`/blog/${blog.slug}`}
                   />
                 ))}

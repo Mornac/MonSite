@@ -7,7 +7,7 @@ import ScrollToTopButton from '@/components/uiStyled/scrollToTopButton';
 import VisitTracker from '@/components/analytics/VisitTracker';
 
 export const metadata = {
-  title: 'Zafira Solidaire',
+  title: 'Zafira Vestiaire Solidaire',
   description: "Redonner confiance par l'image",
 };
 

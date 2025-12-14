@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import {HeartHandshake, Sparkles, Users} from 'lucide-react';
 
 const team = [
   {
@@ -22,63 +23,84 @@ const team = [
 
 export default function MerciSection() {
   return (
-    <section id="remerciements" className="py-20 bg-background text-text scroll-mt-20">
-      <div className="container mx-auto px-6 max-w-6xl">
-        
-        <h2 className="text-3xl font-bold text-center mb-10">
-          Remerciements
-        </h2>
-
-        <div className="space-y-6 text-lg leading-relaxed text-justify mb-12">
-          <p>
-            Parce que rien d’important ne se réalise seul, Zafira Solidaire souhaite remercier celles et ceux qui ont rendu ce site possible.
+    <section
+      id="remerciements"
+      className="py-20 bg-white text-text border-t border-gray-100 scroll-mt-20"
+    >
+      <div className="container mx-auto px-6 max-w-5xl space-y-10">
+        <div className="flex justify-center">
+          <span className="inline-block w-16 h-1 rounded-full bg-[var(--color-primary)]/30" />
+        </div>
+        <div className="text-center space-y-4">
+          <p className="text-sm uppercase tracking-[0.3em] text-gray-400">
+            Remerciements
           </p>
-
-          <p>
-            Un merci tout particulier à <strong>Jeffrey Basset et Ingrid Mornac</strong> pour avoir imaginé, conçu et mis en ligne cette plateforme.
-            Vous avez su traduire les valeurs de l’association, mettre en lumière ses actions, et représenter au mieux son identité et son histoire.
-          </p>
-
-          
-          <p>
-            Merci à <strong>Hugo Chilemme, Tuteur du projet</strong>, dont l’engagement, l’accompagnement technique et la mise à disposition des serveurs ont été essentiels à l’aboutissement du site.
-          </p>
-
-          <p>
-            Merci à <strong>Ancelin Chevallier et Théo Dessaigne</strong> pour leurs idées et leur participation lors de la conception du projet.
-          </p>
-
-          <p>
-            Nous exprimons également notre gratitude envers <strong>Holberton School Toulouse</strong>, qui nous a réunis autour de cet appel à projet solidaire.
+          <h2 className="text-3xl font-semibold">Une aventure collective</h2>
+          <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Parce que rien d’important ne se réalise seul, Zafira Solidaire souhaite remercier
+            celles et ceux qui ont rendu ce site possible.
           </p>
         </div>
 
-        {/* Cartes de l’équipe */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-          {team.map((member) => (
-            <div key={member.name} className="text-center">
-              <h3 className="text-xl font-semibold mb-2">{member.name}</h3>
-              <a
-                href={member.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-gray-600 hover:text-blue-600 transition-colors"
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-xl bg-[#fff9fb] p-5 shadow-sm">
+            <HeartHandshake className="w-7 h-7 text-[var(--color-primary)] mb-3" />
+            <h3 className="font-semibold text-lg mb-2">Jeffrey & Ingrid</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              Un merci tout particulier à <strong>Jeffrey Basset</strong> et <strong>Ingrid Mornac</strong> pour
+              avoir imaginé, conçu et mis en ligne cette plateforme. Vous avez su traduire les valeurs de
+              l’association, mettre en lumière ses actions, et représenter au mieux son identité et son histoire.
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#fff9fb] p-5 shadow-sm">
+            <Sparkles className="w-7 h-7 text-yellow-500 mb-3" />
+            <h3 className="font-semibold text-lg mb-2">Hugo Chilemme</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              Merci à <strong>Hugo Chilemme</strong>, Tuteur du projet, dont l’engagement, l’accompagnement
+              technique et la mise à disposition des serveurs ont été essentiels à l’aboutissement du site.
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#fff9fb] p-5 shadow-sm">
+            <Users className="w-7 h-7 text-blue-500 mb-3" />
+            <h3 className="font-semibold text-lg mb-2">Ancelin & Théo</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              Merci à <strong>Ancelin Chevallier</strong> et <strong>Théo Dessaigne</strong> pour leurs idées et leur
+              participation lors de la conception du projet.
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded-xl bg-white p-6 shadow-[0_-3px_0_0_rgba(232,52,140,0.15)_inset]">
+          <p className="text-gray-700 leading-relaxed">
+            Nous exprimons également notre gratitude envers <strong>Holberton School Toulouse</strong>, qui nous a
+            réunis autour de cet appel à projet solidaire.
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          <h3 className="text-center text-xl font-semibold">L’équipe projet</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {team.map((member) => (
+              <div
+                key={member.name}
+                className="rounded-xl bg-[#fff9fb] p-5 text-center shadow-sm hover:shadow-md transition-shadow"
               >
-                {/* Icône LinkedIn SVG */}
-                 <span className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center mr-2">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-3 h-3 text-white"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 24h5V7H0v17zM7 7h4.79v2.34h.07c.67-1.27 2.3-2.61 4.73-2.61C22.17 6.73 24 9.03 24 13.1V24h-5v-9.1c0-2.17-.04-4.96-3.02-4.96-3.03 0-3.49 2.37-3.49 4.81V24H7V7z" />
-                  </svg>
-                </span>
-                {member.role}
-              </a>
-            </div>
-          ))}
+                <h4 className="text-lg font-semibold mb-1">{member.name}</h4>
+                <p className="text-sm text-gray-500 mb-4">{member.role}</p>
+                <a
+                  href={member.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 text-sm text-blue-600 hover:text-blue-500 transition-colors"
+                >
+                  <span className="w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                    in
+                  </span>
+                  Profil LinkedIn
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

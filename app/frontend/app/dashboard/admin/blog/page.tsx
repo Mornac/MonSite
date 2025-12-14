@@ -5,8 +5,8 @@ import AdminBlogForm from '@/components/forms/AdminBlogForm';
 import {getBlogs, patchBlog, deleteBlog, BlogDto} from '@/lib/api/blog';
 import {Button} from '@/components/ui/button';
 import AdminBlogEditModal from '@/components/dashboard/adminBlogEditModal';
-import Image from 'next/image';
 import NavDashboard from '@/components/uiStyled/nav-dashboard';
+import SafeImage from '@/components/uiStyled/SafeImage';
 
 
 export default function AdminBlogDashboardPage() {
@@ -102,9 +102,21 @@ export default function AdminBlogDashboardPage() {
                 className="flex flex-col md:flex-row md:items-center justify-between gap-4 border border-gray-200 rounded-lg p-4"
               >
                 <div className="flex gap-4 items-start">
-                  {b.coverImageUrl ? (
-                    <Image
-                      src={b.coverImageUrl}
+                  {b.mediaType === 'VIDEO' && !b.coverImageUrl && b.mediaUrl ? (
+                    <video
+                      src={b.mediaUrl}
+                      className="w-28 h-28 rounded-md object-cover bg-black"
+                      controls
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : b.coverImageUrl ||
+                    (b.mediaType !== 'VIDEO' && b.mediaUrl) ? (
+                    <SafeImage
+                      src={
+                        b.coverImageUrl ||
+                        (b.mediaType !== 'VIDEO' ? b.mediaUrl ?? undefined : undefined)
+                      }
                       alt={b.title}
                       width={200}
                       height={200}
@@ -113,7 +125,7 @@ export default function AdminBlogDashboardPage() {
                     />
                   ) : (
                     <div className="w-28 h-28 bg-gray-100 flex items-center justify-center rounded-md text-gray-400 text-sm">
-                      Pas de media
+                      Pas de média
                     </div>
                   )}
                   <div className="max-w-lg">

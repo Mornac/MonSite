@@ -31,7 +31,7 @@ export default function MissionSection() {
             className="rounded-lg shadow-lg object-cover w-full h-full"
           />
           <div className="absolute bottom-4 right-4 bg-[var(--color-accent)] text-text px-4 py-2 rounded-lg shadow-md">
-            <p className="font-semibold text-sm">Depuis 2020</p>
+            <p className="font-semibold text-sm">Depuis 2022</p>
             <p className="text-xs opacity-90">+300 accompagnements</p>
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function MissionSection() {
           </p>
 
           <p className="mb-8">
-            Zafira Solidaire agit pour redonner confiance, dignité et
+            Zafira Vestiaire Solidaire agit pour redonner confiance, dignité et
             opportunités à travers des actions concrètes : ateliers d’image,
             accompagnement individuel et partenariats durables.
           </p>

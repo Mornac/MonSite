@@ -65,31 +65,31 @@ export default function BeneficiaireDashboard() {
   if (error) return <div className="p-8 text-center text-red-500">{error}</div>;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
       {/* Header */}
-      <header className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold text-text">
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-8">
+        <h1 className="text-2xl font-bold text-text text-center sm:text-left">
           Mon espace personnel
         </h1>
-        <div className="flex gap-4">
+        <div className="flex gap-4 justify-center sm:justify-end">
           <button
             onClick={handleLogout}
-            className="flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-200 transition"
+            className="flex items-center justify-center w-12 h-12 rounded-lg hover:bg-gray-200 transition border border-gray-200"
           >
             <LogOut className="w-6 h-6 text-red-500" />
           </button>
         </div>
       </header>
 
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column */}
         <div className="flex flex-col gap-6 col-span-1">
           {/* Profil */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4 relative">
-            <div className="flex justify-between items-center">
+          <div className="bg-white rounded-xl shadow p-4 sm:p-6 flex flex-col gap-4 relative">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-xl font-semibold">Mon profil</h2>
               <Link href="/dashboard/beneficiary/edit">
-                <button className="p-2 rounded hover:bg-gray-100 transition">
+                <button className="p-2 rounded hover:bg-gray-100 transition border border-gray-200 w-full sm:w-auto flex justify-center">
                   <Edit className="w-5 h-5 text-[var(--color-primary)]" />
                 </button>
               </Link>
@@ -131,7 +131,7 @@ export default function BeneficiaireDashboard() {
           </div>
 
           {/* Témoignage */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4">
+          <div className="bg-white rounded-xl shadow p-4 sm:p-6 flex flex-col gap-4">
             <h2 className="text-xl font-semibold">Partager mon expérience</h2>
             <p className="text-gray-600">
               Votre témoignage aide les autres personnes et soutient notre
@@ -146,15 +146,15 @@ export default function BeneficiaireDashboard() {
         </div>
 
         {/* Right Column */}
-        <div className="flex flex-col gap-6 col-span-2">
+        <div className="flex flex-col gap-6 col-span-1 lg:col-span-2">
           {/* Activités */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4">
+          <div className="bg-white rounded-xl shadow p-4 sm:p-6 flex flex-col gap-4">
             <h2 className="text-xl font-semibold">Mes activités</h2>
             <div className="text-gray-600">Aucune activité pour le moment.</div>
           </div>
 
           {/* Témoignages */}
-          <div className="bg-white rounded-xl shadow p-6 flex flex-col gap-4">
+          <div className="bg-white rounded-xl shadow p-4 sm:p-6 flex flex-col gap-4">
             <h2 className="text-xl font-semibold">Mes témoignages</h2>
             {temoignages.length === 0 ? (
               <p className="text-gray-500 text-sm">

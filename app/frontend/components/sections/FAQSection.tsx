@@ -6,9 +6,9 @@ import FAQSectionAccordion from '../uiStyled/faq-section-accordion';
 export default function FAQSection() {
   const faqItems = [
     {
-      question: "Qu'est-ce que Zafira Solidaire ?",
+      question: "Qu'est-ce que Zafira Vestiaire Solidaire ?",
       answer:
-        "Zafira Solidaire est une association loi 1901 qui accompagne les personnes en insertion professionnelle à travers la valorisation de l'image de soi.",
+        "Zafira Vestiaire Solidaire est une association loi 1901 qui accompagne les personnes en insertion professionnelle à travers la valorisation de l'image de soi.",
     },
     {
       question: "Comment puis-je devenir bénévole ?",

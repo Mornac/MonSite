@@ -120,18 +120,18 @@ export default function PartnersSection() {
       {/* Final card */}
       <div className="bg-pink-500 text-white rounded-xl p-10 text-center max-w-3xl mx-auto shadow-lg mt-16">
         <h3 className="text-2xl font-bold mb-4">
-          Devenez partenaire ou donateur de Zafira Solidaire
+          Devenez partenaire ou donateur de Zafira Vestiaire Solidaire
         </h3>
         <p className="mb-6">
           Vous souhaitez donner de la visibilité à votre engagement sur notre site ?
           Participez à notre réseau de partenaires et donateurs en transmettant votre logo.
           Contactez-nous à{' '}
-          <a href="mailto:zafira@gmail.com" className="underline">
-            zafira@gmail.com
+          <a href="mailto:contact@zafiravestiairesolidaire.org" className="underline">
+            contact@zafiravestiairesolidaire.org
           </a>{' '}
           pour figurer parmi nos soutiens.
         </p>
-        <PartnersButton href="mailto:zafira@gmail.com" variant="light">
+        <PartnersButton href="mailto:contact@zafiravestiairesolidaire.org" variant="light">
           Nous contacter
         </PartnersButton>
       </div>

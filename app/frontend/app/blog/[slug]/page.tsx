@@ -14,13 +14,13 @@ export async function generateMetadata({params}: BlogSlugPageProps) {
 
     if (!blog) {
       return {
-        title: 'Article introuvable | Zafira Solidaire',
+        title: 'Article introuvable | Zafira Vestiaire Solidaire',
         description: 'Cet article n’existe pas ou a été supprimé.',
       };
     }
 
     return {
-      title: `${blog.title} | Zafira Solidaire`,
+      title: `${blog.title} | Zafira Vestiaire Solidaire`,
       description:
         blog.content?.slice(0, 160) || 'Découvrez un nouvel article inspirant.',
       openGraph: {
@@ -46,7 +46,7 @@ export async function generateMetadata({params}: BlogSlugPageProps) {
     };
   } catch {
     return {
-      title: 'Erreur | Zafira Solidaire',
+      title: 'Erreur | Zafira Vestiaire Solidaire',
       description: 'Impossible de charger les métadonnées de cet article.',
     };
   }
