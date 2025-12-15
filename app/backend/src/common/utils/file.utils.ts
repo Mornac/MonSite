@@ -1,5 +1,5 @@
-import {promises as fs} from 'fs';
-import {join} from 'path';
+import { promises as fs } from 'fs';
+import { join } from 'path';
 
 /**
  * Delete a file from the local uploads directory when the provided URL

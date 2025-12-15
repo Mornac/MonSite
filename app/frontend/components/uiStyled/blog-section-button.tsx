@@ -1,14 +1,17 @@
 'use client';
 
 import React from 'react';
-import { Button } from './button'; // On utilise le Button “solide” précédent
+import {Button} from '@/components/ui/button';
+
+type ButtonVariant = React.ComponentProps<typeof Button>['variant'];
+type ButtonSize = React.ComponentProps<typeof Button>['size'];
 
 interface BlogSectionButtonProps {
   children: React.ReactNode;
   href?: string;
   onClick?: () => void;
-  variant?: 'default' | 'jaune' | 'secondary' | 'blog'; // Correspond aux variantes disponibles
-  size?: 'default' | 'sm' | 'lg'; // Correspond aux tailles disponibles
+  variant?: ButtonVariant;
+  size?: ButtonSize;
 }
 
 export default function BlogSectionButton({

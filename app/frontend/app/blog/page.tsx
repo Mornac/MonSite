@@ -59,7 +59,12 @@ export default function BlogPage() {
                 key={blog.id}
                 title={blog.title}
                 excerpt={blog.excerpt ?? ''}
-                image={blog.coverImageUrl || '/images/placeholder.jpg'}
+                image={
+                  blog.coverImageUrl ||
+                  (blog.mediaType !== 'VIDEO' ? blog.mediaUrl : null)
+                }
+                mediaUrl={blog.mediaUrl ?? undefined}
+                mediaType={blog.mediaType}
                 link={`/blog/${blog.slug}`}
               />
             ))}

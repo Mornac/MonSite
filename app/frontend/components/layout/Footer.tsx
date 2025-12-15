@@ -6,30 +6,30 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 justify-center items-center text-center sm:text-left">
           <div>
-            <h3 className="font-bold text-lg mb-4">Zafira Solidaire</h3>
+            <h3 className="font-bold text-lg mb-4">Zafira Vestiaire Solidaire</h3>
             <p>Association loi 1901</p>
             <p>
-              Depuis 2020, nous accompagnons les personnes en insertion
+              Depuis 2022, nous accompagnons les personnes en insertion
               professionnelle
             </p>
             <p>en travaillant sur l'image et la confiance.</p>
             <p>Ensemble, redonnons de la dignité par l'image.</p>
           </div>
 
-          <div>
+          <div className="text-center">
             <h3 className="font-bold text-lg mb-4">Nous contacter</h3>
             <p>18 rue Charles Gouppy</p>
             <p>93600 Aulnay-sous-Bois, France</p>
-            <div className="flex justify-center sm:justify-start items-center gap-2 mt-2">
+            <div className="flex justify-center items-center gap-2 mt-2">
               <Lucide.Mail size={18} />
               <a
-                href="mailto:contact@zafira-solidaire.fr"
+                href="mailto:contact@zafiravestiairesolidaire.org"
                 className="hover:text-[var(--color-primary)] transition"
               >
                 contact@zafiravestiairesolidaire.org
               </a>
             </div>
-            <div className="flex justify-center sm:justify-start items-center gap-2 mt-2">
+            <div className="flex justify-center items-center gap-2 mt-2">
               <Lucide.Phone size={18} />
               <a
                 href="tel:+33628721631"
@@ -41,7 +41,7 @@ export default function Footer() {
             <p>Lundi au vendredi : 9h - 17h</p>
           </div>
 
-          <div>
+          <div className="text-center">
             <h3 className="font-bold text-lg mb-4">Liens rapides</h3>
             <ul className="space-y-2">
               <li>
@@ -54,7 +54,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#mission"
+                  href="/#mission"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   Mission
@@ -62,7 +62,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#testimonials"
+                  href="/#testimonials"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   Témoignages
@@ -70,7 +70,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#blog"
+                  href="/#blog"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   Blog
@@ -78,7 +78,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#faq"
+                  href="/#faq"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   FAQ
@@ -86,7 +86,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#partners"
+                  href="/#partners"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   Partenaires
@@ -94,7 +94,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#actions"
+                  href="/#actions"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   Nos actions
@@ -102,7 +102,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#participation"
+                  href="/#participation"
                   className="hover:text-[var(--color-primary)] transition"
                 >
                   Devenir bénévole
@@ -163,7 +163,7 @@ export default function Footer() {
         {/* --- Bas du footer --- */}
         <div className="mt-8 border-t border-gray-300 pt-6 text-sm text-gray-500">
           <p className="text-center mb-4">
-            © {new Date().getFullYear()} Zafira Solidaire — Tous droits
+            © {new Date().getFullYear()} Zafira Vestiaire Solidaire — Tous droits
             réservés.
           </p>
 

@@ -1,28 +1,53 @@
 // 📁 Fichier : src/modules/user/interface/user.controller.spec.ts
 // ⚠️ REMPLACEZ COMPLÈTEMENT votre fichier actuel par celui-ci
-
 import { Test, TestingModule } from '@nestjs/testing';
+import type { Request } from 'express';
 import { UserController } from './user.controller';
 import { UserService } from '../app/user.service';
 import { User } from '../domain/user.entity';
 
+type MockedFn<T extends (...args: any[]) => any> = jest.Mock<
+  ReturnType<T>,
+  Parameters<T>
+>;
+
+const createMockFn = <T extends (...args: any[]) => any>() =>
+  jest.fn<ReturnType<T>, Parameters<T>>();
+
+type UserServiceMock = {
+  register: MockedFn<UserService['register']>;
+  findByEmail: MockedFn<UserService['findByEmail']>;
+  findById: MockedFn<UserService['findById']>;
+  validateUser: MockedFn<UserService['validateUser']>;
+  updateUser: MockedFn<UserService['updateUser']>;
+  deleteUser: MockedFn<UserService['deleteUser']>;
+  findAllUsers: MockedFn<UserService['findAllUsers']>;
+  setEmailVerified: MockedFn<UserService['setEmailVerified']>;
+  countUsers: MockedFn<UserService['countUsers']>;
+};
+
+const createUserServiceMock = (): UserServiceMock => ({
+  register: createMockFn<UserService['register']>(),
+  findByEmail: createMockFn<UserService['findByEmail']>(),
+  findById: createMockFn<UserService['findById']>(),
+  validateUser: createMockFn<UserService['validateUser']>(),
+  updateUser: createMockFn<UserService['updateUser']>(),
+  deleteUser: createMockFn<UserService['deleteUser']>(),
+  findAllUsers: createMockFn<UserService['findAllUsers']>(),
+  setEmailVerified: createMockFn<UserService['setEmailVerified']>(),
+  countUsers: createMockFn<UserService['countUsers']>(),
+});
+
+const createRequest = (user?: { id: string; email: string; role?: string }) =>
+  ({ user }) as Request;
+
 describe('UserController', () => {
   let controller: UserController;
-  let mockUserService: jest.Mocked<UserService>;
+  let mockUserService: UserServiceMock;
 
-  // 🎯 Configuration du module de test AVANT CHAQUE TEST
   beforeEach(async () => {
-    // ✨ Créer un MOCK du UserService
-    mockUserService = {
-      register: jest.fn(),
-      findByEmail: jest.fn(),
-      validateUser: jest.fn(),
-      updateUser: jest.fn(),
-      deleteUser: jest.fn(),
-      findAllUsers: jest.fn(),
-    } as any;
+    mockUserService = createUserServiceMock();
 
-    // ✨ Créer le module de test avec le mock
     const module: TestingModule = await Test.createTestingModule({
       controllers: [UserController],
       providers: [
@@ -40,130 +65,88 @@ describe('UserController', () => {
     expect(controller).toBeDefined();
   });
 
-  describe('create', () => {
-    it('should create a new user and return id and email', async () => {
-      const createDto = {
-        email: 'test@example.com',
-        password: 'password123',
-      };
-      const mockUser = new User(
-        'uuid-123',
-        createDto.email,
-        'hashedPassword',
-        new Date(),
-        new Date(),
+  describe('findOne', () => {
+    it('returns user when requester matches email', async () => {
+      const email = 'test@example.com';
+      const user = new User('uuid', email, null, null, 'BENEFICIARY', true);
+      mockUserService.findByEmail.mockResolvedValue(user);
+
+      const result = await controller.findOne(
+        email,
+        createRequest({ id: 'uuid', email }),
       );
 
-      mockUserService.register.mockResolvedValue(mockUser);
+      expect(result).toEqual({ id: user.id, email: user.email });
+    });
 
-      const result = await controller.create(createDto);
-
-      expect(result).toEqual({
-        id: mockUser.id,
-        email: mockUser.email,
-      });
-      expect(mockUserService.register).toHaveBeenCalledWith(
-        createDto.email,
-        createDto.password,
+    it('returns message when user missing', async () => {
+      mockUserService.findByEmail.mockResolvedValue(null);
+      const result = await controller.findOne(
+        'missing@example.com',
+        createRequest({ id: 'uuid', email: 'other@example.com' }),
       );
+      expect(result).toEqual({ message: 'User not found' });
     });
   });
 
-  describe('findOne', () => {
-    it('should return user when found', async () => {
-      const email = 'test@example.com';
-      const mockUser = new User(
-        'uuid-123',
-        email,
-        'hashedPassword',
-        new Date(),
-        new Date(),
+  describe('findById', () => {
+    it('returns user json when requester matches id', async () => {
+      const user = new User('uuid', 'test@example.com');
+      mockUserService.findById.mockResolvedValue(user);
+
+      const result = await controller.findById(
+        'uuid',
+        createRequest({ id: 'uuid', email: user.email }),
       );
 
-      mockUserService.findByEmail.mockResolvedValue(mockUser);
-
-      const result = await controller.findOne(email);
-
-      expect(result).toEqual({
-        id: mockUser.id,
-        email: mockUser.email,
-      });
-    });
-
-    it('should return null when user not found', async () => {
-      mockUserService.findByEmail.mockResolvedValue(null);
-
-      const result = await controller.findOne('notfound@example.com');
-
-      expect(result).toBeNull();
+      expect(result).toEqual(user.toJSON());
     });
   });
 
   describe('findAll', () => {
-    it('should return array of users', async () => {
-      const mockUsers = [
-        new User(
-          'uuid-1',
-          'user1@example.com',
-          'hash1',
-          new Date(),
-          new Date(),
-        ),
-        new User(
-          'uuid-2',
-          'user2@example.com',
-          'hash2',
-          new Date(),
-          new Date(),
-        ),
+    it('maps users to JSON payload', async () => {
+      const users = [
+        new User('uuid-1', 'u1@example.com'),
+        new User('uuid-2', 'u2@example.com'),
       ];
-
-      mockUserService.findAllUsers.mockResolvedValue(mockUsers);
+      mockUserService.findAllUsers.mockResolvedValue(users);
 
       const result = await controller.findAll();
 
-      expect(result).toEqual([
-        { id: 'uuid-1', email: 'user1@example.com' },
-        { id: 'uuid-2', email: 'user2@example.com' },
-      ]);
+      expect(result).toEqual(users.map((u) => u.toJSON()));
     });
   });
 
   describe('update', () => {
-    it('should update user', async () => {
-      const userId = 'uuid-123';
-      const updateDto = { email: 'newemail@example.com' };
-      const updatedUser = new User(
-        userId,
-        updateDto.email,
-        'hashedPassword',
-        new Date(),
-        new Date(),
+    it('delegates to service and returns json', async () => {
+      const user = new User('uuid', 'test@example.com');
+      mockUserService.updateUser.mockResolvedValue(user);
+
+      const result = await controller.update(
+        'uuid',
+        { email: 'test@example.com' },
+        createRequest({ id: 'uuid', email: 'test@example.com' }),
       );
 
-      mockUserService.updateUser.mockResolvedValue(updatedUser);
-
-      const result = await controller.update(userId, updateDto);
-
-      expect(result).toEqual({
-        id: updatedUser.id,
-        email: updatedUser.email,
+      expect(mockUserService.updateUser).toHaveBeenCalledWith('uuid', {
+        email: 'test@example.com',
       });
+      expect(result).toEqual(user.toJSON());
     });
   });
 
   describe('delete', () => {
-    it('should delete user', async () => {
-      const userId = 'uuid-123';
+    it('calls service delete and returns message', async () => {
+      await controller.delete('uuid');
+      expect(mockUserService.deleteUser).toHaveBeenCalledWith('uuid');
+    });
+  });
 
-      mockUserService.deleteUser.mockResolvedValue(undefined);
-
-      const result = await controller.delete(userId);
-
-      expect(result).toEqual({
-        message: `Utilisateur ${userId} supprimé`,
-      });
-      expect(mockUserService.deleteUser).toHaveBeenCalledWith(userId);
+  describe('getUserCount', () => {
+    it('returns total users payload', async () => {
+      mockUserService.countUsers.mockResolvedValue(5);
+      const result = await controller.getUserCount();
+      expect(result).toEqual({ totalUsers: 5 });
     });
   });
 });

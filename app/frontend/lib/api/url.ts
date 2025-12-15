@@ -1,9 +1,21 @@
 // Centralise la construction des URLs API côté front
 const DEFAULT_API_BASE = 'http://localhost:3001/api';
 
+function normalizeBase(base: string): string {
+  return base.replace(/\/$/, '');
+}
+
 export function getBrowserApiBase(): string {
   const base = process.env.NEXT_PUBLIC_API_BASE ?? DEFAULT_API_BASE;
-  return base.replace(/\/$/, '');
+  return normalizeBase(base);
+}
+
+export function getServerApiBase(): string {
+  const base =
+    process.env.API_BASE_SSR ??
+    process.env.NEXT_PUBLIC_API_BASE ??
+    DEFAULT_API_BASE;
+  return normalizeBase(base);
 }
 
 export function getBrowserApiOrigin(): string {

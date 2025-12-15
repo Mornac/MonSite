@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import {uploadFile} from '@/lib/api/upload';
 import {patchBlog} from '@/lib/api/blog';
 import type {BlogDto} from '@/lib/api/blog';

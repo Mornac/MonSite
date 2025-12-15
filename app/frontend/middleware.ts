@@ -1,20 +1,29 @@
 import {NextResponse} from 'next/server';
 import type {NextRequest} from 'next/server';
 
+function decodeBase64Url(segment: string) {
+  const base64 = segment.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+
+  if (typeof atob === 'function') {
+    return decodeURIComponent(
+      atob(padded)
+        .split('')
+        .map((c) => `%${`00${c.charCodeAt(0).toString(16)}`.slice(-2)}`)
+        .join('')
+    );
+  }
+
+  return Buffer.from(padded, 'base64').toString('utf-8');
+}
+
 // --- Decode JWT payload manually (client-safe, no signature check)
 function decodeJwtPayload(token: string) {
   try {
     const parts = token.split('.');
     if (parts.length < 2) return null;
-    const payload = parts[1];
-    const b64 = payload.replace(/-/g, '+').replace(/_/g, '/');
-    const json = decodeURIComponent(
-      atob(b64)
-        .split('')
-        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    );
-    return JSON.parse(json);
+    const payload = decodeBase64Url(parts[1]);
+    return JSON.parse(payload);
   } catch {
     return null;
   }

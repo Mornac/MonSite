@@ -35,7 +35,7 @@ export default function DashboardLayout({children}: DashboardLayoutProps) {
             Dashboard Administrateur
           </h1>
           <h2 className="text-lg font-semibold text-[var(--color-text-dark)]">
-            Gestion et suivi de Zafira Solidaire
+            Gestion et suivi de Zafira Vestiaire Solidaire
           </h2>
         </div>
 

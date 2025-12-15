@@ -7,7 +7,7 @@ import NavDashboard from '@/components/uiStyled/nav-dashboard';
 import {Eye, TrendingUp, Users, MessageSquare, FileText} from 'lucide-react';
 import {getStats, getTotalUsers} from '@/lib/api/stats';
 import {getRecentActivities, ActivityDto} from '@/lib/api/activity';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 
 
 export default function AdminDashboard() {

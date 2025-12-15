@@ -14,7 +14,7 @@ import MerciSection from '@/components/sections/MerciSection';
 export default function HomePage() {
   return (
     <main>
-      <section id="home" className="min-h-screen">
+      <section id="home" className="lg:min-h-screen">
         <HeroSection />
       </section>
 

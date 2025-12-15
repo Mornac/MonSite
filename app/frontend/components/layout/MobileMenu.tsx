@@ -3,7 +3,7 @@
 import * as React from 'react';
 import {Popover, PopoverTrigger, PopoverContent} from '@radix-ui/react-popover';
 import {Menu} from 'lucide-react';
-import {Button} from '../uiStyled/button';
+import {Button} from '../ui/button';
 import {cn} from '@/lib/utils/cn';
 
 interface MobileMenuProps {

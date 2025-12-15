@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import {Button} from '../uiStyled/button';
+import {Button} from '../ui/button';
 import {uploadFile} from '@/lib/api/upload';
 import {updatePartner, PartnerDto, CreatePartnerDto} from '@/lib/api/partners';
 import toast from 'react-hot-toast';

@@ -7,7 +7,7 @@ import {
   getTestimonials,
   TestimonialDto,
 } from '@/lib/api/testimonials';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 
 export default function TemoignagePage() {
   const [message, setMessage] = useState('');

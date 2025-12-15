@@ -1,3 +1,5 @@
+import {getBrowserApiBase, getServerApiBase} from './url';
+
 export interface CreateBlogDto {
   title: string;
   content: string;
@@ -28,9 +30,7 @@ export interface BlogDto {
 // ----------------------------
 
 function getApiBase(ssr: boolean) {
-  return ssr
-    ? process.env.API_BASE_SSR
-    : process.env.NEXT_PUBLIC_API_BASE;
+  return ssr ? getServerApiBase() : getBrowserApiBase();
 }
 
 // ----------------------------

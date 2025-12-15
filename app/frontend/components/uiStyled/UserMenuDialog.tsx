@@ -1,5 +1,5 @@
 'use client';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import {useState, useRef, useEffect} from 'react';
 import {LogOut, Users} from 'lucide-react';
 import {useAuth} from '@/lib/hooks/useAuth';

@@ -3,6 +3,21 @@ import { UserService } from './user.service';
 import { NotFoundException } from '@nestjs/common';
 import type { IUserRepository } from '../domain/Iuser.repository';
 import { User } from '../domain/user.entity';
+import bcrypt from 'bcryptjs';
+
+const createUserRepositoryMock = (): jest.Mocked<IUserRepository> => ({
+  create: jest.fn(),
+  createWithPasswordCredential: jest.fn(),
+  findAll: jest.fn(),
+  findById: jest.fn(),
+  findByEmail: jest.fn(),
+  findPasswordHashByUserId: jest.fn(),
+  update: jest.fn(),
+  setEmailVerified: jest.fn(),
+  delete: jest.fn(),
+  updatePassword: jest.fn(),
+  countUsers: jest.fn(),
+});
 
 describe('UserService', () => {
   let service: UserService;
@@ -12,14 +27,7 @@ describe('UserService', () => {
   beforeEach(async () => {
     // ✨ ÉTAPE 1 : Créer un MOCK du repository
     // Un mock simule le comportement du vrai repository sans toucher à la DB
-    mockUserRepository = {
-      create: jest.fn(),
-      findByEmail: jest.fn(),
-      findById: jest.fn(),
-      update: jest.fn(),
-      delete: jest.fn(),
-      findAll: jest.fn(),
-    };
+    mockUserRepository = createUserRepositoryMock();
 
     // ✨ ÉTAPE 2 : Créer le module de test avec les dépendances
     const module: TestingModule = await Test.createTestingModule({
@@ -48,29 +56,34 @@ describe('UserService', () => {
       // 📋 ARRANGE : Préparer les données
       const email = 'test@example.com';
       const password = 'password123';
+      const hashedPassword = await bcrypt.hash(password, 10);
       const mockCreatedUser = new User(
         'uuid-123',
         email,
-        'hashedPassword',
+        hashedPassword,
         new Date(),
         new Date(),
       );
 
-      // 🎭 Simuler le comportement du repository
-      mockUserRepository.create.mockResolvedValue(mockCreatedUser);
+      mockUserRepository.createWithPasswordCredential.mockResolvedValue(
+        mockCreatedUser,
+      );
 
       // 🎬 ACT : Exécuter la méthode à tester
-      const result = await service.register(email, password);
+      const result = await service.register(email, hashedPassword);
 
       // ✔️ ASSERT : Vérifier les résultats
       expect(result).toBe(mockCreatedUser);
-      expect(mockUserRepository.create).toHaveBeenCalledTimes(1);
-      expect(mockUserRepository.create).toHaveBeenCalledWith(
+      expect(
+        mockUserRepository.createWithPasswordCredential,
+      ).toHaveBeenCalledTimes(1);
+      expect(
+        mockUserRepository.createWithPasswordCredential,
+      ).toHaveBeenCalledWith(
         expect.objectContaining({
-          email: email,
-          // Le mot de passe doit être hashé (pas le mot de passe en clair)
-          password: expect.not.stringContaining(password),
+          email,
         }),
+        hashedPassword,
       );
     });
   });
@@ -109,17 +122,19 @@ describe('UserService', () => {
     it('should return user when credentials are valid', async () => {
       const email = 'test@example.com';
       const password = 'password123';
-      // Hash du mot de passe "password123"
-      const hashedPassword = await require('bcryptjs').hash(password, 10);
+      const hashedPassword = await bcrypt.hash(password, 10);
       const mockUser = new User(
         'uuid-123',
         email,
-        hashedPassword,
+        null,
         new Date(),
         new Date(),
       );
 
       mockUserRepository.findByEmail.mockResolvedValue(mockUser);
+      mockUserRepository.findPasswordHashByUserId.mockResolvedValue(
+        hashedPassword,
+      );
 
       const result = await service.validateUser(email, password);
 
@@ -138,11 +153,14 @@ describe('UserService', () => {
       const mockUser = new User(
         'uuid-123',
         'test@example.com',
-        'hashedPassword',
+        null,
         new Date(),
         new Date(),
       );
       mockUserRepository.findByEmail.mockResolvedValue(mockUser);
+      mockUserRepository.findPasswordHashByUserId.mockResolvedValue(
+        'hashedPassword',
+      );
 
       const result = await service.validateUser(
         'test@example.com',
@@ -160,7 +178,7 @@ describe('UserService', () => {
       const mockUser = new User(
         userId,
         'old@example.com',
-        'hashedPassword',
+        null,
         new Date(),
         new Date(),
       );

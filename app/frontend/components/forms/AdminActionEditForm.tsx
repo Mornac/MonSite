@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {Button} from '@/components/uiStyled/button';
+import {Button} from '@/components/ui/button';
 import {uploadFile} from '@/lib/api/upload';
 import {patchAction} from '@/lib/api/actions';
 import type {ActionDto} from '@/lib/api/actions';
