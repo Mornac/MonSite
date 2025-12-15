@@ -1,34 +1,40 @@
 // app/dashboard/layout.tsx
 'use client';
 
-import { useEffect, useState, ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import {useEffect, useState, ReactNode} from 'react';
+import {useRouter} from 'next/navigation';
 import HeaderDashboard from '../../../components/dashboard/HeaderDashboard';
+import {fetchUser} from '@/lib/api/auth';
 
 interface DashboardLayoutProps {
   children: ReactNode;
 }
 
-export default function DashboardLayout({ children }: DashboardLayoutProps) {
+export default function DashboardLayout({children}: DashboardLayoutProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const isDev = process.env.NODE_ENV === 'development';
-    const token = localStorage.getItem('userToken');
-    const role = localStorage.getItem('userRole');
+    let cancelled = false;
 
-    if (!token || role !== 'beneficiaire') {
-      if (!isDev) {
-        router.push('/login');
-      } else {
-        console.log('[DEV] Dashboard bénéficiaire accessible sans login');
-        setLoading(false);
-        return;
+    async function verifyAccess() {
+      try {
+        const data = await fetchUser();
+        const role = data?.user?.role?.toLowerCase?.();
+        if (role === 'beneficiary') {
+          if (!cancelled) setLoading(false);
+          return;
+        }
+      } catch (err) {
+        console.error('Erreur vérification bénéficiaire:', err);
       }
-    } else {
-      setLoading(false);
+      if (!cancelled) router.replace('/login');
     }
+
+    verifyAccess();
+    return () => {
+      cancelled = true;
+    };
   }, [router]);
 
   if (loading) {

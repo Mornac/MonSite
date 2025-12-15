@@ -28,7 +28,7 @@ export default function BeneficiaireDashboard() {
       <section className="max-w-4xl mx-auto mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 px-6">
         {/* Mon profil */}
         <Link
-          href="/dashboard/beneficiaire/profile"
+          href="/dashboard/beneficiary/profile"
           className="flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow hover:shadow-lg transition"
         >
           <CalendarCheck size={36} className="text-[var(--color-primary)] mb-2" />
@@ -37,7 +37,7 @@ export default function BeneficiaireDashboard() {
 
         {/* Mes activités */}
         <Link
-          href="/dashboard/beneficiaire/activities"
+          href="/dashboard/beneficiary/activities"
           className="flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow hover:shadow-lg transition"
         >
           <Activity size={36} className="text-[var(--color-primary)] mb-2" />
@@ -46,7 +46,7 @@ export default function BeneficiaireDashboard() {
 
         {/* Partager mon expérience */}
         <Link
-          href="/dashboard/beneficiaire/temoignage"
+          href="/dashboard/beneficiary/temoignage"
           className="flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow hover:shadow-lg transition"
         >
           <MessageSquareHeart size={36} className="text-[var(--color-primary)] mb-2" />
@@ -55,7 +55,7 @@ export default function BeneficiaireDashboard() {
 
         {/* Mes témoignages */}
         <Link
-          href="/dashboard/beneficiaire/testimonials"
+          href="/dashboard/beneficiary/testimonials"
           className="flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow hover:shadow-lg transition"
         >
           <Edit size={36} className="text-[var(--color-primary)] mb-2" />

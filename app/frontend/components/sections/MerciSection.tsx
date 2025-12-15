@@ -17,7 +17,7 @@ const team = [
   {
     name: 'Hugo Chilemme',
     role: 'Software Engineer & Hébergeur',
-    linkedin: 'https://www.linkedin.com/in/hugo-linkedin/',
+    linkedin: 'https://www.linkedin.com/in/hugo-chilemme/',
   },
 ];
 
