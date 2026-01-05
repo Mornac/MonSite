@@ -1,39 +1,106 @@
 import { Injectable, Logger } from '@nestjs/common';
-import sgMail from '@sendgrid/mail';
+import axios from 'axios';
 
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
+  private readonly mailerSendToken = process.env.MAILERSEND_API_TOKEN;
 
   constructor() {
-    const key = process.env.SENDGRID_API_KEY;
-    if (!key) {
-      this.logger.warn('SENDGRID_API_KEY not set — emails will fail');
-    } else {
-      sgMail.setApiKey(key);
+    if (!this.mailerSendToken) {
+      this.logger.warn('MAILERSEND_API_TOKEN not set — emails will fail');
     }
   }
 
   async sendVerificationEmail(email: string, token: string) {
-    const frontend = process.env.ALLOWED_ORIGIN;
-    const verificationUrl = `${frontend}/auth/verify-email?token=${token}`;
+    if (!this.mailerSendToken) {
+      this.logger.warn('MAILERSEND_API_TOKEN not set — skipping email send');
+      return;
+    }
 
-    const msg = {
-      to: email,
-      from: process.env.EMAIL_FROM ?? `no-reply@zafira.app`,
+    const frontend = process.env.FRONTEND_URL;
+    const verificationUrl = `${frontend}/auth/verify-email?token=${encodeURIComponent(token)}`;
+    const fromEmail = process.env.EMAIL_FROM ?? 'no-reply@zafirasolidaire.org';
+    const fromName = process.env.EMAIL_FROM_NAME ?? 'Zafira Solidaire';
+    const replyToEmail = process.env.EMAIL_REPLY_TO;
+
+    const payload = {
+      from: {
+        email: fromEmail,
+        name: fromName,
+      },
+      to: [
+        {
+          email,
+        },
+      ],
       subject: 'Vérifiez votre adresse e-mail',
-      html: `
-        <p>Merci de vous être inscrit. Cliquez sur le lien pour vérifier votre adresse e-mail :</p>
-        <a href="${verificationUrl}">Vérifier mon e-mail</a>
-      `,
+      template_id: 'pq3enl6drwmg2vwr',
+      personalization: [
+        {
+          email,
+          data: {
+            verification_url: verificationUrl,
+          },
+        },
+      ],
+      reply_to: replyToEmail
+        ? {
+            email: replyToEmail,
+          }
+        : undefined,
     };
 
     try {
-      await sgMail.send(msg);
+      await this.sendMailerSendRequest(payload);
       this.logger.log(`Verification mail sent to ${email}`);
     } catch (err) {
-      this.logger.error('SendGrid error', err);
+      this.logger.error('MailerSend error');
       throw err;
+    }
+  }
+
+  private async sendMailerSendRequest(payload: Record<string, unknown>) {
+    const url = 'https://api.mailersend.com/v1/email';
+    const headers = {
+      Authorization: `Bearer ${this.mailerSendToken}`,
+      'Content-Type': 'application/json',
+    };
+
+    if (typeof fetch === 'function') {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const bodyText = await response.text();
+        this.logger.error(
+          `MailerSend response error ${response.status} ${response.statusText}: ${bodyText}`,
+        );
+        throw new Error(`MailerSend request failed with ${response.status}`);
+      }
+
+      return;
+    }
+
+    try {
+      await axios.post(url, payload, { headers });
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const status = error.response?.status;
+        const body: unknown = error.response?.data;
+        const bodyText =
+          typeof body === 'string' ? body : JSON.stringify(body ?? '');
+        this.logger.error(
+          `MailerSend response error ${status ?? 'unknown'}: ${bodyText}`,
+        );
+      } else {
+        const message = error instanceof Error ? error.message : 'unknown error';
+        this.logger.error(`MailerSend request failed: ${message}`);
+      }
+      throw error;
     }
   }
 }

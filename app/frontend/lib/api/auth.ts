@@ -83,3 +83,20 @@ export async function logout(): Promise<void> {
 export function loginWithGoogle() {
   window.location.href = apiUrl('auth/google');
 }
+
+export interface VerifyEmailResponse {
+  message: string;
+  user?: AuthUserDto;
+}
+
+export async function verifyEmail(
+  token: string
+): Promise<VerifyEmailResponse> {
+  const res = await fetch(
+    `${API_BASE}/auth/verify-email?token=${encodeURIComponent(token)}`,
+    {
+      method: 'POST',
+    }
+  );
+  return handleJson<VerifyEmailResponse>(res);
+}
