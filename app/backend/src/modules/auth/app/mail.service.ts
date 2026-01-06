@@ -60,6 +60,56 @@ export class MailService {
     }
   }
 
+  async sendPasswordResetEmail(email: string, token: string) {
+    if (!this.mailerSendToken) {
+      this.logger.warn('MAILERSEND_API_TOKEN not set — skipping email send');
+      return;
+    }
+
+    const frontend = process.env.FRONTEND_URL;
+    const resetUrl = `${frontend}/auth/reset-password?token=${encodeURIComponent(token)}`;
+    const fromEmail = process.env.EMAIL_FROM ?? 'no-reply@zafirasolidaire.org';
+    const fromName = process.env.EMAIL_FROM_NAME ?? 'Zafira Solidaire';
+    const replyToEmail = process.env.EMAIL_REPLY_TO;
+
+    const html = `
+      <p>Bonjour,</p>
+      <p>Vous avez demandé la réinitialisation de votre mot de passe.</p>
+      <p>
+        Cliquez sur ce lien pour choisir un nouveau mot de passe :
+        <a href="${resetUrl}">Réinitialiser mon mot de passe</a>
+      </p>
+      <p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>
+    `;
+
+    const payload = {
+      from: {
+        email: fromEmail,
+        name: fromName,
+      },
+      to: [
+        {
+          email,
+        },
+      ],
+      subject: 'Réinitialisation de votre mot de passe',
+      html,
+      reply_to: replyToEmail
+        ? {
+            email: replyToEmail,
+          }
+        : undefined,
+    };
+
+    try {
+      await this.sendMailerSendRequest(payload);
+      this.logger.log(`Password reset mail sent to ${email}`);
+    } catch (err) {
+      this.logger.error('MailerSend error');
+      throw err;
+    }
+  }
+
   private async sendMailerSendRequest(payload: Record<string, unknown>) {
     const url = 'https://api.mailersend.com/v1/email';
     const headers = {
@@ -97,7 +147,8 @@ export class MailService {
           `MailerSend response error ${status ?? 'unknown'}: ${bodyText}`,
         );
       } else {
-        const message = error instanceof Error ? error.message : 'unknown error';
+        const message =
+          error instanceof Error ? error.message : 'unknown error';
         this.logger.error(`MailerSend request failed: ${message}`);
       }
       throw error;

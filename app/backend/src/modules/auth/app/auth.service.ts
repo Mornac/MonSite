@@ -81,6 +81,39 @@ export class AuthService {
     return { access_token: token, user: user.toJSON() };
   }
 
+  async requestPasswordReset(email: string) {
+    const user = await this.userService.findByEmail(email);
+    if (!user) {
+      return {
+        message:
+          'Si un compte correspond à cet email, un lien de réinitialisation a été envoyé.',
+      };
+    }
+
+    const tokenRow = await this.authRepo.createPasswordResetToken(user.id);
+    await this.mailService.sendPasswordResetEmail(email, tokenRow.token);
+
+    return {
+      message:
+        'Si un compte correspond à cet email, un lien de réinitialisation a été envoyé.',
+    };
+  }
+
+  async resetPassword(token: string, newPassword: string) {
+    const row = await this.authRepo.findPasswordResetToken(token);
+    if (!row) throw new UnauthorizedException('Invalid or expired token');
+
+    if (row.expiresAt < new Date()) {
+      await this.authRepo.deletePasswordResetToken(token);
+      throw new UnauthorizedException('Token expired');
+    }
+
+    await this.userService.updateUser(row.userId, { password: newPassword });
+    await this.authRepo.deletePasswordResetToken(token);
+
+    return { message: 'Password reset successful' };
+  }
+
   async validateGoogleUser(profile: {
     googleSub: string;
     googleEmail: string;

@@ -100,3 +100,29 @@ export async function verifyEmail(
   );
   return handleJson<VerifyEmailResponse>(res);
 }
+
+export interface ForgotPasswordResponse {
+  message: string;
+}
+
+export async function forgotPassword(email: string) {
+  const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({email}),
+  });
+  return handleJson<ForgotPasswordResponse>(res);
+}
+
+export interface ResetPasswordResponse {
+  message: string;
+}
+
+export async function resetPassword(token: string, newPassword: string) {
+  const res = await fetch(`${API_BASE}/auth/reset-password`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({token, newPassword}),
+  });
+  return handleJson<ResetPasswordResponse>(res);
+}

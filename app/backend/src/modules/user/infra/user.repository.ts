@@ -108,6 +108,7 @@ export class UserRepository implements IUserRepository {
       await tx.credential.deleteMany({ where: { userId: id } });
       await tx.emailVerification.deleteMany({ where: { userId: id } });
       await tx.verificationToken.deleteMany({ where: { userId: id } });
+      await tx.passwordResetToken.deleteMany({ where: { userId: id } });
       await tx.user.delete({ where: { id } });
     });
   }

@@ -128,6 +128,12 @@ export default function LoginForm({closeModal}: LoginFormProps) {
           Créez un compte
         </a>
       </p>
+
+      <p className="text-center text-sm">
+        <a href="/auth/forgot-password" className="text-primary hover:underline">
+          Mot de passe oublié ?
+        </a>
+      </p>
     </form>
   );
 }
