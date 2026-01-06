@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
-import { randomUUID } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import { User } from '../../user/domain/user.entity';
 import { UserMapper } from '../../user/infra/user.mapper';
 
@@ -29,6 +29,42 @@ export class AuthRepository {
 
   async deleteByToken(token: string) {
     await this.prisma.verificationToken.delete({ where: { token } });
+  }
+
+  async createPasswordResetToken(
+    userId: string,
+  ): Promise<{ token: string; expiresAt: Date; id: string }> {
+    const token = randomUUID();
+    const tokenHash = this.hashToken(token);
+    const expiresAt = new Date(Date.now() + 1000 * 60 * 60); // 1h
+    const created = await this.prisma.$transaction(async (tx) => {
+      await tx.passwordResetToken.deleteMany({ where: { userId } });
+      return tx.passwordResetToken.create({
+        data: { userId, tokenHash, expiresAt },
+      });
+    });
+
+    return {
+      token,
+      expiresAt: created.expiresAt,
+      id: created.id,
+    };
+  }
+
+  async findPasswordResetToken(token: string) {
+    const tokenHash = this.hashToken(token);
+    return this.prisma.passwordResetToken.findUnique({
+      where: { tokenHash },
+    });
+  }
+
+  async deletePasswordResetToken(token: string) {
+    const tokenHash = this.hashToken(token);
+    await this.prisma.passwordResetToken.delete({ where: { tokenHash } });
+  }
+
+  private hashToken(token: string): string {
+    return createHash('sha256').update(token).digest('hex');
   }
 
   async findUserByGoogleSub(googleSub: string): Promise<User | null> {

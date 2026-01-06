@@ -12,6 +12,8 @@ import { AuthGuard } from '@nestjs/passport';
 import { AuthService } from '../app/auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import type { Response, Request } from 'express';
 import { User } from '@prisma/client';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
@@ -44,17 +46,29 @@ export class AuthController {
       dto.email,
       dto.password,
     );
+    const isSecureCookie = process.env.NODE_ENV === 'production';
     res.cookie('auth_token', access_token, {
       httpOnly: true,
-      secure: false,
+      secure: isSecureCookie,
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
     return res.json({
       message: 'Login successful',
       user,
-      access_token,
     });
+  }
+
+  // Forgot password
+  @Post('forgot-password')
+  forgotPassword(@Body() dto: ForgotPasswordDto) {
+    return this.authService.requestPasswordReset(dto.email);
+  }
+
+  // Reset password
+  @Post('reset-password')
+  resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.authService.resetPassword(dto.token, dto.newPassword);
   }
 
   // Redirect to google auth
@@ -83,9 +97,10 @@ export class AuthController {
 
     const token = this.authService.generateJwt(jwtUser);
 
+    const isSecureCookie = process.env.NODE_ENV === 'production';
     res.cookie('auth_token', token, {
       httpOnly: true,
-      secure: true,
+      secure: isSecureCookie,
       sameSite: 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -109,9 +124,10 @@ export class AuthController {
   @Post('logout')
   @UseGuards(JwtAuthGuard)
   logout(@Res() res: Response) {
+    const isSecureCookie = process.env.NODE_ENV === 'production';
     res.clearCookie('auth_token', {
       httpOnly: true,
-      secure: true,
+      secure: isSecureCookie,
       sameSite: 'lax',
     });
     return res.json({ message: 'Logged out successfully' });

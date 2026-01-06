@@ -20,6 +20,7 @@ model User {
   credentials        Credential[]
   emailTokens        EmailVerification[]
   verificationTokens VerificationToken[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Credential {
@@ -63,6 +64,15 @@ model VerificationToken {
   id        String   @id @default(uuid())
   userId    String
   token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
   expiresAt DateTime
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
