@@ -1,5 +1,6 @@
 // lib/api/upload.ts
 import {getBrowserApiBase} from './url';
+import {requestJson} from './request';
 
 export interface UploadedFileEntity {
   originalName: string;
@@ -16,16 +17,13 @@ export async function uploadFile(file: File): Promise<UploadedFileEntity> {
   const formData = new FormData();
   formData.append('file', file);
 
-  const res = await fetch(`${API_BASE}/uploads`, {
-    method: 'POST',
-    body: formData,
-    credentials: 'include',
-  });
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(error.message || 'Erreur lors de l’upload du fichier');
-  }
-
-  return res.json();
+  return requestJson<UploadedFileEntity>(
+    `${API_BASE}/uploads`,
+    {
+      method: 'POST',
+      body: formData,
+      credentials: 'include',
+    },
+    {fallbackMessage: 'Erreur lors de l’upload du fichier'}
+  );
 }

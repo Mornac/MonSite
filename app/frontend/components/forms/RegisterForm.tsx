@@ -5,6 +5,8 @@ import {Button} from '../ui/button';
 import {cn} from '@/lib/utils/cn';
 import { useAuth } from '@/lib/hooks/useAuth';
 import {useRouter} from 'next/navigation';
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import {getErrorMessage} from '@/lib/utils/getErrorMessage';
 
 export default function RegisterForm() {
   const {register, login} = useAuth();
@@ -36,17 +38,12 @@ export default function RegisterForm() {
     
     setLoading(true);
 
-    interface ErrorResponse {
-      message: string;
-    }
-
     try {
       await register({ email, password, firstname, lastname });
       await login({email, password});
       router.push('/');
     } catch (err: unknown) {
-      const e = err as ErrorResponse;
-      setError(e.message);
+      setError(getErrorMessage(err, "Erreur lors de l'inscription"));
     } finally {
       setLoading(false);
     }
@@ -131,7 +128,7 @@ export default function RegisterForm() {
       </div>
 
       {/* Error message */}
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      <ErrorMessage message={error} />
 
       {/* Submit button */}
       <Button

@@ -1,4 +1,5 @@
 // lib/api/partner.ts
+import {requestJson} from './request';
 
 // ----------------------------
 // Interfaces
@@ -38,37 +39,31 @@ export async function createPartner(
   partner: CreatePartnerDto,
   ssr = false
 ): Promise<PartnerDto> {
-  const res = await fetch(`${getApiBase(ssr)}/partners`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    credentials: ssr ? 'omit' : 'include',
-    body: JSON.stringify(partner),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la création du partenaire'
-    );
-  }
-
-  return res.json();
+  return requestJson<PartnerDto>(
+    `${getApiBase(ssr)}/partners`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: ssr ? 'omit' : 'include',
+      body: JSON.stringify(partner),
+    },
+    {fallbackMessage: 'Erreur lors de la création du partenaire'}
+  );
 }
 
 // ----------------------------
 // GET All Partners
 // ----------------------------
 export async function getPartners(ssr = false): Promise<PartnerDto[]> {
-  const res = await fetch(`${getApiBase(ssr)}/partners`, {
-    method: 'GET',
-    cache: ssr ? 'no-store' : 'default',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok)
-    throw new Error('Erreur lors de la récupération des partenaires');
-
-  return res.json();
+  return requestJson<PartnerDto[]>(
+    `${getApiBase(ssr)}/partners`,
+    {
+      method: 'GET',
+      cache: ssr ? 'no-store' : 'default',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la récupération des partenaires'}
+  );
 }
 
 // ----------------------------
@@ -78,13 +73,14 @@ export async function getPartnerById(
   id: string,
   ssr = false
 ): Promise<PartnerDto> {
-  const res = await fetch(`${getApiBase(ssr)}/partners/${id}`, {
-    method: 'GET',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Partenaire non trouvé');
-  return res.json();
+  return requestJson<PartnerDto>(
+    `${getApiBase(ssr)}/partners/${id}`,
+    {
+      method: 'GET',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Partenaire non trouvé'}
+  );
 }
 
 // ----------------------------
@@ -95,38 +91,28 @@ export async function updatePartner(
   dto: Partial<CreatePartnerDto>,
   ssr = false
 ): Promise<PartnerDto> {
-  const res = await fetch(`${getApiBase(ssr)}/partners/${id}`, {
-    method: 'PUT',
-    headers: {'Content-Type': 'application/json'},
-    credentials: ssr ? 'omit' : 'include',
-    body: JSON.stringify(dto),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la mise à jour du partenaire'
-    );
-  }
-
-  return res.json();
+  return requestJson<PartnerDto>(
+    `${getApiBase(ssr)}/partners/${id}`,
+    {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      credentials: ssr ? 'omit' : 'include',
+      body: JSON.stringify(dto),
+    },
+    {fallbackMessage: 'Erreur lors de la mise à jour du partenaire'}
+  );
 }
 
 // ----------------------------
 // DELETE Partner
 // ----------------------------
 export async function deletePartner(id: string, ssr = false) {
-  const res = await fetch(`${getApiBase(ssr)}/partners/${id}`, {
-    method: 'DELETE',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la suppression du partenaire'
-    );
-  }
-
-  return res.json();
+  return requestJson<{message?: string}>(
+    `${getApiBase(ssr)}/partners/${id}`,
+    {
+      method: 'DELETE',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la suppression du partenaire'}
+  );
 }

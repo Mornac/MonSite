@@ -1,3 +1,5 @@
+import {requestJson} from './request';
+
 // Types
 export interface ManualStatisticDto {
   id: string;
@@ -35,15 +37,15 @@ function getApiBase(ssr = false) {
 export async function getManualStats(
   ssr = false
 ): Promise<ManualStatisticDto[]> {
-  const res = await fetch(`${getApiBase(ssr)}/manual-stats`, {
-    method: 'GET',
-    cache: ssr ? 'no-store' : 'default',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok)
-    throw new Error('Erreur lors de la récupération des statistiques');
-  return res.json();
+  return requestJson<ManualStatisticDto[]>(
+    `${getApiBase(ssr)}/manual-stats`,
+    {
+      method: 'GET',
+      cache: ssr ? 'no-store' : 'default',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la récupération des statistiques'}
+  );
 }
 
 // GET manual stat by ID
@@ -51,13 +53,14 @@ export async function getManualStatById(
   id: string,
   ssr = false
 ): Promise<ManualStatisticDto> {
-  const res = await fetch(`${getApiBase(ssr)}/manual-stats/${id}`, {
-    method: 'GET',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Statistique non trouvée');
-  return res.json();
+  return requestJson<ManualStatisticDto>(
+    `${getApiBase(ssr)}/manual-stats/${id}`,
+    {
+      method: 'GET',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Statistique non trouvée'}
+  );
 }
 
 // GET manual stat by TYPE
@@ -65,13 +68,14 @@ export async function getManualStatByType(
   type: ManualStatisticDto['type'],
   ssr = false
 ): Promise<ManualStatisticDto> {
-  const res = await fetch(`${getApiBase(ssr)}/manual-stats/type/${type}`, {
-    method: 'GET',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Statistique non trouvée');
-  return res.json();
+  return requestJson<ManualStatisticDto>(
+    `${getApiBase(ssr)}/manual-stats/type/${type}`,
+    {
+      method: 'GET',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Statistique non trouvée'}
+  );
 }
 
 // POST: Add entry (increment stat)
@@ -80,19 +84,16 @@ export async function addManualStatEntry(
   dto: CreateManualStatisticEntryDto,
   ssr = false
 ): Promise<ManualStatisticEntryDto> {
-  const res = await fetch(`${getApiBase(ssr)}/manual-stats/${id}/entries`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    credentials: ssr ? 'omit' : 'include',
-    body: JSON.stringify(dto),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(error.message || "Erreur lors de l'ajout d'une entrée");
-  }
-
-  return res.json();
+  return requestJson<ManualStatisticEntryDto>(
+    `${getApiBase(ssr)}/manual-stats/${id}/entries`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: ssr ? 'omit' : 'include',
+      body: JSON.stringify(dto),
+    },
+    {fallbackMessage: "Erreur lors de l'ajout d'une entrée"}
+  );
 }
 
 // PATCH: Update specific entry
@@ -102,24 +103,16 @@ export async function updateManualStatEntry(
   dto: UpdateManualStatisticEntryDto,
   ssr = false
 ): Promise<ManualStatisticEntryDto> {
-  const res = await fetch(
+  return requestJson<ManualStatisticEntryDto>(
     `${getApiBase(ssr)}/manual-stats/${id}/entries/${entryId}`,
     {
       method: 'PATCH',
       headers: {'Content-Type': 'application/json'},
       credentials: ssr ? 'omit' : 'include',
       body: JSON.stringify(dto),
-    }
+    },
+    {fallbackMessage: "Erreur lors de la mise à jour de l'entrée"}
   );
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || "Erreur lors de la mise à jour de l'entrée"
-    );
-  }
-
-  return res.json();
 }
 
 // DELETE: Remove entry
@@ -128,20 +121,13 @@ export async function deleteManualStatEntry(
   entryId: string,
   ssr = false
 ): Promise<{success: boolean}> {
-  const res = await fetch(
+  await requestJson<{message?: string}>(
     `${getApiBase(ssr)}/manual-stats/${id}/entries/${entryId}`,
     {
       method: 'DELETE',
       credentials: ssr ? 'omit' : 'include',
-    }
+    },
+    {fallbackMessage: "Erreur lors de la suppression de l'entrée"}
   );
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || "Erreur lors de la suppression de l'entrée"
-    );
-  }
   return {success: true};
 }
-

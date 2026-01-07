@@ -1,5 +1,6 @@
 // lib/api/user.ts
 import {getBrowserApiBase} from './url';
+import {requestJson} from './request';
 
 export interface CreateUserDto {
   email: string;
@@ -22,39 +23,38 @@ const API_BASE = getBrowserApiBase();
 
 // GET all users
 export async function getUsers(): Promise<UserDto[]> {
-  const res = await fetch(`${API_BASE}/user`, {
-    method: 'GET',
-    credentials: 'include',
-  });
-  if (!res.ok) {
-    throw new Error('Erreur lors de la récupération des utilisateurs');
-  }
-  return res.json();
+  return requestJson<UserDto[]>(
+    `${API_BASE}/user`,
+    {
+      method: 'GET',
+      credentials: 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la récupération des utilisateurs'}
+  );
 }
 
 // GET user by ID
 export async function getUserById(id: string): Promise<UserDto> {
-  const res = await fetch(`${API_BASE}/user/by-id/${id}`, {
-    method: 'GET',
-    credentials: 'include',
-  });
-  if (!res.ok) throw new Error('Utilisateur non trouvé');
-  return res.json();
+  return requestJson<UserDto>(
+    `${API_BASE}/user/by-id/${id}`,
+    {
+      method: 'GET',
+      credentials: 'include',
+    },
+    {fallbackMessage: 'Utilisateur non trouvé'}
+  );
 }
 
 // DELETE user
 export async function deleteUser(id: string) {
-  const res = await fetch(`${API_BASE}/user/${id}`, {
-    method: 'DELETE',
-    credentials: 'include',
-  });
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la suppression de l’utilisateur'
-    );
-  }
-  return res.json();
+  return requestJson<{message?: string}>(
+    `${API_BASE}/user/${id}`,
+    {
+      method: 'DELETE',
+      credentials: 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la suppression de l’utilisateur'}
+  );
 }
 
 // PATCH/PUT user
@@ -64,21 +64,16 @@ export async function updateUser(
     password?: string;
   }
 ): Promise<UserDto> {
-  const res = await fetch(`${API_BASE}/user/${id}`, {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
+  return requestJson<UserDto>(
+    `${API_BASE}/user/${id}`,
+    {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify(dto),
     },
-    credentials: 'include',
-    body: JSON.stringify(dto),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la mise à jour de l’utilisateur'
-    );
-  }
-
-  return res.json();
+    {fallbackMessage: 'Erreur lors de la mise à jour de l’utilisateur'}
+  );
 }

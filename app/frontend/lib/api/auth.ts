@@ -1,4 +1,5 @@
 import {getBrowserApiBase, apiUrl} from './url';
+import {requestJson} from './request';
 
 const API_BASE = getBrowserApiBase();
 
@@ -14,28 +15,20 @@ export interface AuthResponse {
   access_token?: string;
 }
 
-async function handleJson<T>(res: Response): Promise<T> {
-  const data = (await res.json().catch(() => null)) as T | null;
-  if (!res.ok) {
-    throw new Error(
-      (data as {message?: string} | null)?.message ?? 'Unexpected auth error'
-    );
-  }
-  if (!data) throw new Error('Réponse vide du serveur');
-  return data;
-}
-
 export async function login(credentials: {
   email: string;
   password: string;
 }): Promise<AuthResponse> {
-  const res = await fetch(`${API_BASE}/auth/login`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    credentials: 'include',
-    body: JSON.stringify(credentials),
-  });
-  return handleJson<AuthResponse>(res);
+  return requestJson<AuthResponse>(
+    `${API_BASE}/auth/login`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'include',
+      body: JSON.stringify(credentials),
+    },
+    {fallbackMessage: 'Erreur lors de la connexion'}
+  );
 }
 
 export async function register(payload: {
@@ -44,40 +37,46 @@ export async function register(payload: {
   email: string;
   password: string;
 }): Promise<AuthResponse> {
-  const res = await fetch(`${API_BASE}/auth/register`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      email: payload.email,
-      password: payload.password,
-      firstName: payload.firstname,
-      lastName: payload.lastname,
-    }),
-  });
-  return handleJson<AuthResponse>(res);
+  return requestJson<AuthResponse>(
+    `${API_BASE}/auth/register`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email: payload.email,
+        password: payload.password,
+        firstName: payload.firstname,
+        lastName: payload.lastname,
+      }),
+    },
+    {fallbackMessage: 'Erreur lors de la création du compte'}
+  );
 }
 
 export async function fetchUser(): Promise<AuthResponse | null> {
-  const res = await fetch(`${API_BASE}/auth/me`, {
-    method: 'GET',
-    credentials: 'include',
-  });
-
-  if (!res.ok) {
+  try {
+    return await requestJson<AuthResponse>(
+      `${API_BASE}/auth/me`,
+      {
+        method: 'GET',
+        credentials: 'include',
+      },
+      {fallbackMessage: 'Erreur lors de la récupération du profil'}
+    );
+  } catch {
     return null;
   }
-
-  const data = (await res.json().catch(() => null)) as AuthResponse | null;
-  return data;
 }
 
 export async function logout(): Promise<void> {
-  const res = await fetch(`${API_BASE}/auth/logout`, {
-    method: 'POST',
-    credentials: 'include',
-  });
-
-  if (!res.ok) throw new Error('Logout failed');
+  await requestJson<{message?: string}>(
+    `${API_BASE}/auth/logout`,
+    {
+      method: 'POST',
+      credentials: 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la déconnexion'}
+  );
 }
 
 export function loginWithGoogle() {
@@ -92,13 +91,13 @@ export interface VerifyEmailResponse {
 export async function verifyEmail(
   token: string
 ): Promise<VerifyEmailResponse> {
-  const res = await fetch(
+  return requestJson<VerifyEmailResponse>(
     `${API_BASE}/auth/verify-email?token=${encodeURIComponent(token)}`,
     {
       method: 'POST',
-    }
+    },
+    {fallbackMessage: 'Impossible de vérifier votre adresse e-mail'}
   );
-  return handleJson<VerifyEmailResponse>(res);
 }
 
 export interface ForgotPasswordResponse {
@@ -106,12 +105,15 @@ export interface ForgotPasswordResponse {
 }
 
 export async function forgotPassword(email: string) {
-  const res = await fetch(`${API_BASE}/auth/forgot-password`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({email}),
-  });
-  return handleJson<ForgotPasswordResponse>(res);
+  return requestJson<ForgotPasswordResponse>(
+    `${API_BASE}/auth/forgot-password`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email}),
+    },
+    {fallbackMessage: 'Impossible d’envoyer l’email de réinitialisation'}
+  );
 }
 
 export interface ResetPasswordResponse {
@@ -119,10 +121,13 @@ export interface ResetPasswordResponse {
 }
 
 export async function resetPassword(token: string, newPassword: string) {
-  const res = await fetch(`${API_BASE}/auth/reset-password`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({token, newPassword}),
-  });
-  return handleJson<ResetPasswordResponse>(res);
+  return requestJson<ResetPasswordResponse>(
+    `${API_BASE}/auth/reset-password`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({token, newPassword}),
+    },
+    {fallbackMessage: 'Impossible de réinitialiser le mot de passe'}
+  );
 }

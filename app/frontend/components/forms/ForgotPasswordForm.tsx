@@ -4,10 +4,8 @@ import * as React from 'react';
 import {Button} from '../ui/button';
 import {cn} from '@/lib/utils/cn';
 import {forgotPassword} from '@/lib/api/auth';
-
-interface ErrorResponse {
-  message: string;
-}
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import {getErrorMessage} from '@/lib/utils/getErrorMessage';
 
 export default function ForgotPasswordForm() {
   const [email, setEmail] = React.useState('');
@@ -25,8 +23,7 @@ export default function ForgotPasswordForm() {
       const response = await forgotPassword(email);
       setMessage(response.message);
     } catch (err: unknown) {
-      const e = err as ErrorResponse;
-      setError(e.message);
+      setError(getErrorMessage(err, "Impossible d'envoyer l'email"));
     } finally {
       setLoading(false);
     }
@@ -52,7 +49,7 @@ export default function ForgotPasswordForm() {
         />
       </div>
 
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      <ErrorMessage message={error} />
       {message && <p className="text-green-600 text-sm">{message}</p>}
 
       <Button

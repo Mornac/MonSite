@@ -5,12 +5,9 @@ import {useSearchParams} from 'next/navigation';
 import {Button} from '@/components/ui/button';
 import {cn} from '@/lib/utils/cn';
 import {resetPassword} from '@/lib/api/auth';
+import {getErrorMessage} from '@/lib/utils/getErrorMessage';
 
 type Status = 'idle' | 'success' | 'error';
-
-interface ErrorResponse {
-  message: string;
-}
 
 export default function ResetPasswordClient() {
   const searchParams = useSearchParams();
@@ -50,9 +47,8 @@ export default function ResetPasswordClient() {
       setStatus('success');
       setMessage(response.message);
     } catch (err: unknown) {
-      const e = err as ErrorResponse;
       setStatus('error');
-      setMessage(e.message);
+      setMessage(getErrorMessage(err, 'Erreur lors de la réinitialisation'));
     } finally {
       setLoading(false);
     }

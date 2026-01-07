@@ -4,6 +4,7 @@ import {useEffect, useMemo, useState} from 'react';
 import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
 import {verifyEmail} from '@/lib/api/auth';
+import {getErrorMessage} from '@/lib/utils/getErrorMessage';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -35,9 +36,7 @@ export default function VerifyEmailClient() {
         if (cancelled) return;
         setStatus('error');
         setMessage(
-          err instanceof Error
-            ? err.message
-            : 'Impossible de vérifier votre adresse e-mail.'
+          getErrorMessage(err, 'Impossible de vérifier votre adresse e-mail.')
         );
       }
     }

@@ -1,3 +1,5 @@
+import {requestJson} from './request';
+
 // ----------------------------
 // DTOs (Data Transfer Objects)
 // ----------------------------
@@ -44,20 +46,16 @@ export async function createTestimonial(
   testimonial: CreateTestimonialDto,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    credentials: 'include',
-    body: JSON.stringify(testimonial),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la création du témoignage'
-    );
-  }
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      credentials: 'include',
+      body: JSON.stringify(testimonial),
+    },
+    {fallbackMessage: 'Erreur lors de la création du témoignage'}
+  );
 }
 
 // ----------------------------
@@ -76,18 +74,15 @@ export async function getTestimonials(
   if (options?.validated !== undefined)
     query.append('validated', String(options.validated));
 
-  const res = await fetch(
+  return requestJson<TestimonialDto[]>(
     `${getApiBase(ssr)}/testimonials?${query.toString()}`,
     {
       method: 'GET',
       cache: ssr ? 'no-store' : 'default',
       credentials: ssr ? 'omit' : 'include',
-    }
+    },
+    {fallbackMessage: 'Erreur lors de la récupération des témoignages'}
   );
-
-  if (!res.ok)
-    throw new Error('Erreur lors de la récupération des témoignages');
-  return res.json();
 }
 
 // ----------------------------
@@ -97,27 +92,28 @@ export async function getTestimonialById(
   id: string,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}`, {
-    method: 'GET',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Témoignage non trouvé');
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials/${id}`,
+    {
+      method: 'GET',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Témoignage non trouvé'}
+  );
 }
 
 // ----------------------------
 // GET Testimonials of the logged-in beneficiary
 // ----------------------------
 export async function getMyTestimonials(ssr = false): Promise<TestimonialDto[]> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/my`, {
-    method: 'GET',
-    credentials: 'include',
-  });
-
-  if (!res.ok)
-    throw new Error('Erreur lors de la récupération de vos témoignages');
-  return res.json();
+  return requestJson<TestimonialDto[]>(
+    `${getApiBase(ssr)}/testimonials/my`,
+    {
+      method: 'GET',
+      credentials: 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la récupération de vos témoignages'}
+  );
 }
 
 
@@ -129,38 +125,30 @@ export async function patchTestimonial(
   dto: UpdateTestimonialDto,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}`, {
-    method: 'PATCH',
-    headers: {'Content-Type': 'application/json'},
-    credentials: ssr ? 'omit' : 'include',
-    body: JSON.stringify(dto),
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la mise à jour du témoignage'
-    );
-  }
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials/${id}`,
+    {
+      method: 'PATCH',
+      headers: {'Content-Type': 'application/json'},
+      credentials: ssr ? 'omit' : 'include',
+      body: JSON.stringify(dto),
+    },
+    {fallbackMessage: 'Erreur lors de la mise à jour du témoignage'}
+  );
 }
 
 // ----------------------------
 // DELETE Testimonial
 // ----------------------------
 export async function deleteTestimonial(id: string, ssr = false) {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}`, {
-    method: 'DELETE',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}));
-    throw new Error(
-      error.message || 'Erreur lors de la suppression du témoignage'
-    );
-  }
-  return res.json();
+  return requestJson<{message?: string}>(
+    `${getApiBase(ssr)}/testimonials/${id}`,
+    {
+      method: 'DELETE',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la suppression du témoignage'}
+  );
 }
 
 // ----------------------------
@@ -170,26 +158,28 @@ export async function validateTestimonial(
   id: string,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}/validate`, {
-    method: 'PATCH',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Erreur lors de la validation du témoignage');
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials/${id}/validate`,
+    {
+      method: 'PATCH',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la validation du témoignage'}
+  );
 }
 
 export async function unvalidateTestimonial(
   id: string,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}/unvalidate`, {
-    method: 'PATCH',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Erreur lors de la dévalidation du témoignage');
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials/${id}/unvalidate`,
+    {
+      method: 'PATCH',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la dévalidation du témoignage'}
+  );
 }
 
 // ----------------------------
@@ -199,24 +189,26 @@ export async function publishTestimonial(
   id: string,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}/publish`, {
-    method: 'PATCH',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Erreur lors de la publication du témoignage');
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials/${id}/publish`,
+    {
+      method: 'PATCH',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la publication du témoignage'}
+  );
 }
 
 export async function unpublishTestimonial(
   id: string,
   ssr = false
 ): Promise<TestimonialDto> {
-  const res = await fetch(`${getApiBase(ssr)}/testimonials/${id}/unpublish`, {
-    method: 'PATCH',
-    credentials: ssr ? 'omit' : 'include',
-  });
-
-  if (!res.ok) throw new Error('Erreur lors de la dépublication du témoignage');
-  return res.json();
+  return requestJson<TestimonialDto>(
+    `${getApiBase(ssr)}/testimonials/${id}/unpublish`,
+    {
+      method: 'PATCH',
+      credentials: ssr ? 'omit' : 'include',
+    },
+    {fallbackMessage: 'Erreur lors de la dépublication du témoignage'}
+  );
 }

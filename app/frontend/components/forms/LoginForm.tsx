@@ -7,10 +7,8 @@ import Image from 'next/image';
 import GoogleLogo from '/public/google.svg';
 import {useAuth} from '@/lib/hooks/useAuth';
 import {useRouter} from 'next/navigation';
-
-interface ErrorResponse {
-  message: string;
-}
+import ErrorMessage from '@/components/ui/ErrorMessage';
+import {getErrorMessage} from '@/lib/utils/getErrorMessage';
 
 interface LoginFormProps {
   closeModal?: () => void;
@@ -41,8 +39,7 @@ export default function LoginForm({closeModal}: LoginFormProps) {
     try {
       await login({email, password});
     } catch (err: unknown) {
-      const e = err as ErrorResponse;
-      setError(e.message);
+      setError(getErrorMessage(err, 'Erreur lors de la connexion'));
     } finally {
       setLoading(false);
     }
@@ -53,8 +50,7 @@ export default function LoginForm({closeModal}: LoginFormProps) {
       await loginWithGoogle();
       // redirect is done by backend
     } catch (err: unknown) {
-      const e = err as ErrorResponse;
-      setError(e.message);
+      setError(getErrorMessage(err, 'Erreur lors de la connexion Google'));
     }
   };
 
@@ -99,7 +95,7 @@ export default function LoginForm({closeModal}: LoginFormProps) {
       </div>
 
       {/* Error message */}
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+      <ErrorMessage message={error} />
 
       {/* Submit button */}
       <Button
