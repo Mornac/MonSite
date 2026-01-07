@@ -13,7 +13,7 @@ export default function FAQSection() {
     {
       question: "Comment puis-je devenir bénévole ?",
       answer:
-        "Vous pouvez rejoindre notre équipe en remplissant le formulaire disponible sur la page « Devenir bénévole ».",
+        "Pour devenir bénévole, contactez nous à contact@zafiravestiairesolidaire.org.",
     },
     {
       question: "Où se trouvent vos locaux ?",
@@ -21,7 +21,7 @@ export default function FAQSection() {
         "Nos bureaux sont situés au 18 rue Charles Gouppy, 93600 Aulnay-sous-Bois, France.",
     },
     {
-      question: "Proposez-vous des ateliers pour les entreprises ?",
+      question: "Proposez-vous des ateliers ?",
       answer:
         "Oui, nous proposons des ateliers de sensibilisation à la confiance en soi et à la réinsertion via l’image destinés aux structures professionnelles.",
     },

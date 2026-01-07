@@ -49,17 +49,6 @@ export default function MentionsLegalesPage() {
               contact@zafiravestiairesolidaire.org
             </a>
           </p>
-          <p className="mt-2">
-            Site web officiel :{' '}
-            <a
-              className="text-primary underline"
-              href="https://www.helloasso.com/associations/zafira-vestiaire-solidaire"
-              target="_blank"
-              rel="noreferrer"
-            >
-              helloasso.com/associations/zafira-vestiaire-solidaire
-            </a>
-          </p>
         </article>
 
         <article>
