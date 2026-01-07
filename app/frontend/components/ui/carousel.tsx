@@ -198,7 +198,7 @@ function CarouselPrevious({
         type="button"
         disabled={!canScrollPrev}
         onClick={scrollPrev}
-        className="flex size-full items-center justify-center"
+        className="flex items-center justify-center"
       >
         <ArrowLeft />
         <span className="sr-only">Previous slide</span>
@@ -234,7 +234,7 @@ function CarouselNext({
         type="button"
         disabled={!canScrollNext}
         onClick={scrollNext}
-        className="flex size-full items-center justify-center"
+        className="flex items-center justify-center"
       >
         <ArrowRight />
         <span className="sr-only">Next slide</span>

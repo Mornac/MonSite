@@ -55,7 +55,7 @@ export default function ActionsPage() {
                 key={action.id}
                 title={action.title}
                 description={action.description}
-                image={action.imageUrl || '/images/placeholder.jpg'}
+                image={action.imageUrl || '/logozafira.png'}
                 link={`/actions/${action.id}`}
               />
             ))}

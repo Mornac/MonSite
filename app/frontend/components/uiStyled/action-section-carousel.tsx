@@ -86,16 +86,16 @@ export default function ActionSectionCarousel({
   return (
     <section
       id="actions"
-      className="pt-20 bg-[var(--color-bg-alt)] text-center overflow-hidden"
+      className="pt-20 bg-[var(--color-bg-alt)] text-center"
     >
       <h2 className="text-3xl md:text-4xl font-bold text-text mb-12">
         Nos Prestations
       </h2>
 
-      <div className="flex justify-center">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-8">
         <Carousel
           key={carouselKey}
-          className="w-full max-w-[1200px]"
+          className="w-full"
           opts={emblaOpts}
         >
           <CarouselContent className="flex gap-6">
@@ -146,8 +146,16 @@ export default function ActionSectionCarousel({
             ))}
           </CarouselContent>
 
-          <CarouselPrevious className="text-text" />
-          <CarouselNext className="text-text" />
+          <CarouselPrevious
+            variant="jaune"
+            size="icon-lg"
+            className="left-2 sm:left-4 z-10 size-9 sm:size-10 shadow-lg ring-1 ring-white/60 hover:shadow-xl"
+          />
+          <CarouselNext
+            variant="jaune"
+            size="icon-lg"
+            className="right-2 sm:right-4 z-10 size-9 sm:size-10 shadow-lg ring-1 ring-white/60 hover:shadow-xl"
+          />
         </Carousel>
       </div>
     </section>

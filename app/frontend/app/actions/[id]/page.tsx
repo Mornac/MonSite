@@ -65,7 +65,7 @@ export default function ActionDetailPage() {
         {/* Conteneur pour image, avec ratio fixe pour garder la netteté */}
         <div className="w-full h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] relative">
           <SafeImage
-            src={action.imageUrl || '/images/placeholder.jpg'}
+            src={action.imageUrl || '/logozafira.png'}
             alt={action.title}
             fill
             style={{objectFit: 'contain', objectPosition: 'center'}}
