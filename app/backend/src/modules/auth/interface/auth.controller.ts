@@ -18,6 +18,7 @@ import { VerifyEmailDto } from './dto/verify-email.dto';
 import type { Response, Request } from 'express';
 import { User } from '@prisma/client';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
+import { randomUUID } from 'crypto';
 
 @Controller('auth')
 export class AuthController {
@@ -38,6 +39,19 @@ export class AuthController {
   @Post('verify-email')
   verifyEmail(@Query() dto: VerifyEmailDto) {
     return this.authService.verifyEmail(dto.token);
+  }
+
+  @Get('csrf')
+  getCsrfToken(@Res() res: Response) {
+    const token = randomUUID();
+    const isSecureCookie = process.env.NODE_ENV === 'production';
+    res.cookie('csrf_token', token, {
+      httpOnly: true,
+      secure: isSecureCookie,
+      sameSite: 'lax',
+      maxAge: 2 * 60 * 60 * 1000,
+    });
+    return res.json({ token });
   }
 
   // Login

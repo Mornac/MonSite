@@ -12,6 +12,7 @@ import { UploadModule } from './modules/upload/upload.module';
 import { ManualStatsModule } from './modules/manualStats/manualStats.module';
 import { StatsModule } from './modules/stats/stats.module';
 import { ActivityModule } from './modules/activity/activity.module';
+import { CsrfGuard } from './common/guards/csrf.guard';
 @Module({
   imports: [
     PrismaModule,
@@ -27,6 +28,6 @@ import { ActivityModule } from './modules/activity/activity.module';
     ActivityModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, CsrfGuard],
 })
 export class AppModule {}

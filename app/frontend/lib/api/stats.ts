@@ -1,4 +1,5 @@
 import {getBrowserApiBase, getServerApiBase} from './url';
+import {requestJson} from './request';
 
 // types/stats.ts
 export interface DailyVisitDto {
@@ -71,9 +72,11 @@ export async function recordVisit(ssr = false): Promise<{
   monthly: MonthlyVisitDto | null;
   global: GlobalStatsDto | null;
 }> {
-  const res = await fetch(`${getApiBase(ssr)}/stats/hit`, { method: 'POST' });
-  if (!res.ok) throw new Error("Impossible d'enregistrer la visite");
-  return safeJson(res);
+  return requestJson(
+    `${getApiBase(ssr)}/stats/hit`,
+    {method: 'POST'},
+    {fallbackMessage: "Impossible d'enregistrer la visite"}
+  );
 }
 
 export async function getTotalUsers(ssr = false): Promise<UsersCountDto | null> {
