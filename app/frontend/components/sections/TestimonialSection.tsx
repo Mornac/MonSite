@@ -56,7 +56,7 @@ export default function TestimonialSection() {
     );
 
   return (
-    <section className="py-20 px-6 md:px-16 bg-bg text-[var(--color-text)]">
+    <section className="py-20 px-6 md:px-16 bg-alt text-[var(--color-text)]">
       {/* 🏷️ Titre */}
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-text">
         Témoignages de nos bénéficiaires
