@@ -22,6 +22,7 @@ const config: Config = {
 
         bg: 'var(--color-bg)',
         'bg-alt': 'var(--color-bg-alt)',
+        alt: 'var(--color-bg-alt)',
         surface: 'var(--color-surface)',
         text: 'var(--color-text)',
         'text-light': 'var(--color-text-light)',

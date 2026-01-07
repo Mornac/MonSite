@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center bg-bg bg-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center bg-bg bg-center overflow-hidden">
       {/* Bubbles */}
       <div className="absolute inset-0 z-0">
         {/* rose */}
@@ -59,12 +59,12 @@ export default function HeroSection() {
             />
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#FF69B4] text-center">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary text-center">
             Redonner confiance par l’image
           </h1>
         </div>
 
-        <h2 className="text-lg sm:text-xl md:text-2xl text-[#FFD700]/90 mb-8">
+        <h2 className="text-lg sm:text-xl md:text-2xl text-text/80 mb-8">
           Accompagnement à la réinsertion par l’image de soi
         </h2>
 

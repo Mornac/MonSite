@@ -11,14 +11,14 @@ export default function BeneficiaireDashboard() {
         <h1 className="text-xl font-bold text-[var(--color-primary)]">Mon espace personnel</h1>
         <div className="flex gap-4 items-center">
           {/* Notifications */}
-          <button className="relative p-2 rounded-full hover:bg-gray-100 transition">
+          <button className="relative p-2 rounded-full hover:bg-alt transition">
             <Bell className="w-6 h-6 text-[var(--color-primary)]" />
             {/* Badge notification */}
             <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
           </button>
 
           {/* Déconnexion */}
-          <button className="p-2 rounded-full hover:bg-gray-100 transition">
+          <button className="p-2 rounded-full hover:bg-alt transition">
             <LogOut className="w-6 h-6 text-[var(--color-primary)]" />
           </button>
         </div>

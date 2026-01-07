@@ -8,7 +8,7 @@ export default function HeaderDashboard() {
   const pathname = usePathname();
 
   return (
-    <header className="bg-[var(--color-bg-alt)] p-4 flex justify-between items-center">
+    <header className="bg-alt p-4 flex justify-between items-center">
       <h1 className="text-xl font-bold text-text">Dashboard Bénéficiaire</h1>
 
       <nav className="space-x-4">

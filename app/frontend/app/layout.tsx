@@ -18,7 +18,7 @@ interface LayoutProps {
 export default function RootLayout({children}: LayoutProps) {
   return (
     <html lang="fr">
-      <body className="bg-bg-alt text-text antialiased">
+      <body className="bg-bg text-text antialiased">
         <VisitTracker />
         <AuthProvider>
           <Navbar />

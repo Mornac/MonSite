@@ -27,7 +27,7 @@ export default function BlogSection() {
   }, []);
 
   return (
-    <section className="py-16 bg-[var(--color-background-alt)] text-center">
+    <section className="py-16 bg-bg text-center">
       <div className="container mx-auto px-4">
         <h2 className="text-4xl font-bold mb-4 text-text">Nos articles</h2>
         <p className="text-lg text-gray-600 mb-12">

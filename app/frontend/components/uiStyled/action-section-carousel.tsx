@@ -84,10 +84,7 @@ export default function ActionSectionCarousel({
   const carouselKey = isLg ? 'carousel-lg' : 'carousel-sm';
 
   return (
-    <section
-      id="actions"
-      className="pt-20 bg-[var(--color-bg-alt)] text-center"
-    >
+    <section className="pt-20 bg-alt text-center">
       <h2 className="text-3xl md:text-4xl font-bold text-text mb-12">
         Nos Prestations
       </h2>

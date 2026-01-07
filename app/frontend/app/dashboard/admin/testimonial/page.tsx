@@ -141,7 +141,7 @@ export default function AdminTestimonialDashboardPage() {
                       className={`px-2 py-1 ml-2 rounded ${
                         t.published
                           ? 'bg-blue-100 text-blue-700'
-                          : 'bg-gray-100 text-gray-600'
+                          : 'bg-alt text-gray-600'
                       }`}
                     >
                       {t.published ? 'Publié' : 'Non publié'}

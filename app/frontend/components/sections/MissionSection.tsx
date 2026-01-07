@@ -12,10 +12,7 @@ export default function MissionSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <section
-      id="mission"
-      className="py-20 px-6 md:px-16 bg-[var(--color-bg-alt)] text-[var(--color-text)]"
-    >
+    <section className="py-20 px-6 md:px-16 bg-bg text-[var(--color-text)]">
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-text">
         Notre mission
       </h2>
@@ -43,7 +40,7 @@ export default function MissionSection() {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           viewport={{ once: true }}
         >
-          <p className="text-lg mb-6 text-[var(--color-background-alt)]">
+          <p className="text-lg mb-6 text-text">
             Offrir à chaque personne en réinsertion la possibilité de se
             reconstruire à travers une image valorisante et bienveillante.
           </p>

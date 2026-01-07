@@ -28,7 +28,7 @@ export default function FAQSection() {
   ];
 
   return (
-    <section className="py-16 bg-gray-100 text-center">
+    <section className="py-16 bg-alt text-center">
       <div className="container mx-auto px-4 max-w-3xl">
         <h2 className="text-4xl font-bold mb-6 text-text">
           Foire Aux Questions

@@ -29,7 +29,7 @@ export default function PartnersSectionCarousel() {
   const speed = 50; // pixels/seconde
 
   return (
-    <section className="py-20 bg-[var(--color-bg-alt)] text-center overflow-hidden relative">
+    <section className="py-20 bg-alt text-center overflow-hidden relative">
       <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-primary)] mb-12">
         Nos Partenaires
       </h2>

@@ -5,7 +5,7 @@ import ActionSectionCarousel from '../uiStyled/action-section-carousel';
 
 export default function ActionSection() {
   return (
-    <section className="bg-gray-100 text-center">
+    <section className="bg-alt text-center">
       {/* actions carrousel*/}
       <ActionSectionCarousel limit={5} />
 

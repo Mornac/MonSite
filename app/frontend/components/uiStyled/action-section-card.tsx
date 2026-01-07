@@ -23,7 +23,7 @@ export default function ActionSectionCard({
   return (
     <div className="bg-white rounded-2xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col w-[360px] min-h-[520px]">
       {/* Image fixe */}
-      <div className="relative w-full h-56 bg-[var(--color-bg-alt)] rounded-t-2xl overflow-hidden">
+      <div className="relative w-full h-56 bg-alt rounded-t-2xl overflow-hidden">
         {isVideo ? (
           <video
             src={normalizedImage}

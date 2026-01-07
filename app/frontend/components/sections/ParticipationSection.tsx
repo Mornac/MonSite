@@ -6,10 +6,7 @@ import ParticipationCard from '@/components/uiStyled/participation-section-card'
 
 export default function ParticipationSection() {
   return (
-    <section
-      id="participation"
-      className="py-20 px-6 md:px-16 bg-teal-50 text-[var(--color-text)]"
-    >
+    <section className="py-20 px-6 md:px-16 bg-teal-50 text-[var(--color-text)]">
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-text">
         Participer à notre mission
       </h2>
@@ -59,7 +56,10 @@ export default function ParticipationSection() {
               icon: <Info className="text-red-500 w-5 h-5" />,
               title: (
                 <a
-                  className="text-black hover:underline rouded-full font-medium flex items-center gap-2"
+                  href="https://www.helloasso.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-black hover:underline rounded-full font-medium flex items-center gap-2"
                 >
                   Formulaire HelloAsso
                 </a>
@@ -71,6 +71,9 @@ export default function ParticipationSection() {
               icon: <Gift className="text-red-500 w-5 h-5" />,
               title: (
                 <a
+                  href="https://www.helloasso.com/"
+                  target="_blank"
+                  rel="noreferrer"
                   className="text-black hover:underline font-medium flex items-center gap-2"
                 >
                   Faire un don

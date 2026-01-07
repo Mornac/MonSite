@@ -50,7 +50,7 @@ const ImpactSection: React.FC = () => {
   ];
 
   return (
-    <section className="pt-20 lg:pb-20 bg-gray-100">
+    <section className="pt-20 lg:pb-20 bg-alt">
       <div className="container mx-auto text-center mb-12">
         <h2 className="text-4xl font-bold mb-4">Notre Impact</h2>
         <p className="text-gray-600 max-w-2xl mx-auto">

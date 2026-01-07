@@ -118,7 +118,7 @@ export default function AdminActionDashboardPage() {
                       className="w-28 h-28 object-cover rounded-md"
                     />
                   ) : (
-                    <div className="w-28 h-28 bg-gray-100 flex items-center justify-center rounded-md text-gray-400 text-sm">
+                    <div className="w-28 h-28 bg-alt flex items-center justify-center rounded-md text-gray-400 text-sm">
                       Pas d’image
                     </div>
                   )}

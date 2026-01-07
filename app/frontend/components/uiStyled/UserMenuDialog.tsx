@@ -65,14 +65,14 @@ export default function UserMenuDialog() {
           >
             <Link
               href={dashboardLink}
-              className="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 hover:bg-alt transition-colors"
             >
               <Users className="w-4 h-4" /> {dashboardLabel}
             </Link>
 
             <button
               onClick={logout}
-              className="flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-gray-100 transition-colors"
+            className="flex items-center gap-2 w-full text-left px-4 py-2 hover:bg-alt transition-colors"
             >
               <LogOut className="w-4 h-4" /> Déconnexion
             </button>

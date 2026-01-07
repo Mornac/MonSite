@@ -116,7 +116,7 @@ const handleDelete = async () => {
                       className="w-20 h-20 object-cover rounded-md"
                     />
                   ) : (
-                    <div className="w-20 h-20 bg-gray-100 flex items-center justify-center rounded-md text-gray-400 text-sm">
+                    <div className="w-20 h-20 bg-alt flex items-center justify-center rounded-md text-gray-400 text-sm">
                       Pas de logo
                     </div>
                   )}

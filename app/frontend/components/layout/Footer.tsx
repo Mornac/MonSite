@@ -2,7 +2,7 @@ import * as Lucide from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-100 text-[var(--color-text)] border-t border-gray-200">
+    <footer className="bg-alt text-[var(--color-text)] border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 justify-center items-center text-center sm:text-left">
           <div>

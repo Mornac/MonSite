@@ -89,7 +89,7 @@ export default function BeneficiaireDashboard() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <h2 className="text-xl font-semibold">Mon profil</h2>
               <Link href="/dashboard/beneficiary/edit">
-                <button className="p-2 rounded hover:bg-gray-100 transition border border-gray-200 w-full sm:w-auto flex justify-center">
+                  <button className="p-2 rounded hover:bg-alt transition border border-gray-200 w-full sm:w-auto flex justify-center">
                   <Edit className="w-5 h-5 text-[var(--color-primary)]" />
                 </button>
               </Link>

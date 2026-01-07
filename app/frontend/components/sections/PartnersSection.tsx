@@ -43,10 +43,7 @@ export default function PartnersSection() {
       : baseDuration;
 
   return (
-    <section
-      id="partners"
-      className="py-20 px-6 md:px-16 bg-[var(--color-bg-alt)] text-text"
-    >
+    <section className="py-20 px-6 md:px-16 bg-bg text-text">
       {/* Titre principal */}
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 text-text">
         Ensemble, nous allons plus loin

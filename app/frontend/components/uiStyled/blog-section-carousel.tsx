@@ -26,7 +26,7 @@ export default function BlogSectionCarousel() {
     return <p className="text-center py-20">Aucun blog disponible.</p>;
 
   return (
-    <section id="blogs" className="py-20 bg-[var(--color-bg-alt)] text-center">
+    <section className="py-20 bg-alt text-center">
       <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-primary)] mb-12">
         Nos Blogs
       </h2>
