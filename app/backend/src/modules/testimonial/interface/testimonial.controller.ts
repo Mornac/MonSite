@@ -11,6 +11,8 @@ import {
   HttpCode,
   HttpStatus,
   BadRequestException,
+  HttpException,
+  InternalServerErrorException,
   UseGuards,
   Inject,
   Req,
@@ -69,10 +71,15 @@ export class TestimonialController {
 
       return created.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while creating testimonial');
+      throw new InternalServerErrorException(
+        'Unknown error while creating testimonial',
+      );
     }
   }
 
@@ -100,10 +107,15 @@ export class TestimonialController {
       const updated = await this.testimonialService.update(testimonialToUpdate);
       return updated.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while updating testimonial');
+      throw new InternalServerErrorException(
+        'Unknown error while updating testimonial',
+      );
     }
   }
 
@@ -128,10 +140,15 @@ export class TestimonialController {
       const updated = await this.testimonialService.update(testimonialToUpdate);
       return updated.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while patching testimonial');
+      throw new InternalServerErrorException(
+        'Unknown error while patching testimonial',
+      );
     }
   }
 
@@ -150,10 +167,15 @@ export class TestimonialController {
       await this.testimonialService.delete(id);
       return { message: `Testimonial ${id} deleted successfully.` };
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while deleting testimonial');
+      throw new InternalServerErrorException(
+        'Unknown error while deleting testimonial',
+      );
     }
   }
 
@@ -175,10 +197,13 @@ export class TestimonialController {
         await this.testimonialService.getByBeneficiaryId(userId);
       return testimonials.map((t) => t.toJSON());
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException(
+      throw new InternalServerErrorException(
         'Unknown error while fetching user testimonials',
       );
     }
@@ -239,10 +264,13 @@ export class TestimonialController {
       });
       return testimonials.map((t) => t.toJSON());
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException(
+      throw new InternalServerErrorException(
         'Unknown error while fetching testimonials',
       );
     }

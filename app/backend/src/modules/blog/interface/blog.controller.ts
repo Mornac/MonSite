@@ -11,6 +11,8 @@ import {
   HttpCode,
   HttpStatus,
   BadRequestException,
+  HttpException,
+  InternalServerErrorException,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { BlogService } from '../app/blog.service';
@@ -34,9 +36,13 @@ export class BlogController {
       const created = await this.blogService.create(blog);
       return created.toJSON();
     } catch (error: unknown) {
-      throw new BadRequestException(
-        error instanceof Error ? error.message : 'An unknown error occurred',
-      );
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      if (error instanceof Error) {
+        throw new BadRequestException(error.message);
+      }
+      throw new InternalServerErrorException('Unknown error while creating blog');
     }
   }
 
@@ -94,9 +100,13 @@ export class BlogController {
       const updated = await this.blogService.updateById(id, dto);
       return updated.toJSON();
     } catch (error: unknown) {
-      throw new BadRequestException(
-        error instanceof Error ? error.message : 'An unknown error occurred',
-      );
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      if (error instanceof Error) {
+        throw new BadRequestException(error.message);
+      }
+      throw new InternalServerErrorException('Unknown error while updating blog');
     }
   }
 
@@ -115,9 +125,13 @@ export class BlogController {
       const updated = await this.blogService.updateById(id, dto);
       return updated.toJSON();
     } catch (error: unknown) {
-      throw new BadRequestException(
-        error instanceof Error ? error.message : 'An unknown error occurred',
-      );
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      if (error instanceof Error) {
+        throw new BadRequestException(error.message);
+      }
+      throw new InternalServerErrorException('Unknown error while patching blog');
     }
   }
 
@@ -131,9 +145,13 @@ export class BlogController {
       await this.blogService.delete(id);
       return { message: `Blog ${id} supprimé avec succès` };
     } catch (error: unknown) {
-      throw new BadRequestException(
-        error instanceof Error ? error.message : 'An unknown error occurred',
-      );
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      if (error instanceof Error) {
+        throw new BadRequestException(error.message);
+      }
+      throw new InternalServerErrorException('Unknown error while deleting blog');
     }
   }
 }

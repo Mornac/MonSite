@@ -1,5 +1,5 @@
 // src/modules/auth/app/auth.service.ts
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { UserService } from '../../user/app/user.service';
 import { AuthRepository } from '../infra/auth.repository';
 import { MailService } from './mail.service';
@@ -10,6 +10,8 @@ import { ActivityService } from '../../activity/app/activity.service';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly userService: UserService,
     private readonly authRepo: AuthRepository,
@@ -37,13 +39,12 @@ export class AuthService {
       firstName,
       lastName,
     );
-    console.log('user creer');
     // Creat verification token
     const tokenRow = await this.authRepo.createVerificationToken(user.id);
 
     // Send mail
     await this.mailService.sendVerificationEmail(email, tokenRow.token);
-    console.log('sendVerification called');
+    this.logger.log(`Verification email queued for ${email}`);
 
     // activity record
     await this.activityService.recordActivity(

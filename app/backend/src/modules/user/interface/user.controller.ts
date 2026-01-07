@@ -9,6 +9,7 @@ import {
   UseGuards,
   Req,
   ForbiddenException,
+  NotFoundException,
 } from '@nestjs/common';
 import { UserService } from '../app/user.service';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -36,9 +37,7 @@ export class UserController {
   @ApiOperation({ summary: 'Get user by mail (protected)' })
   async findOne(@Param('email') email: string, @Req() req: Request) {
     const user = await this.userService.findByEmail(email);
-    if (!user) {
-      return { message: 'User not found' };
-    }
+    if (!user) throw new NotFoundException('User not found');
 
     const currentUser = req.user as JwtUser | undefined;
     if (!currentUser || currentUser.email !== user.email) {
@@ -55,9 +54,7 @@ export class UserController {
   @ApiOperation({ summary: 'Get user by ID (protected)' })
   async findById(@Param('id', ParseUUIDPipe) id: string, @Req() req: Request) {
     const user = await this.userService.findById(id);
-    if (!user) {
-      return { message: 'User not found' };
-    }
+    if (!user) throw new NotFoundException('User not found');
 
     const currentUser = req.user as JwtUser | undefined;
     if (!currentUser) {
@@ -119,6 +116,9 @@ export class UserController {
 
   @Get('count')
   @ApiOperation({ summary: 'Get total number of users' })
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async getUserCount() {
     const totalUsers = await this.userService.countUsers();
     return { totalUsers };

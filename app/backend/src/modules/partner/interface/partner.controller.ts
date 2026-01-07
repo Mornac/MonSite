@@ -10,6 +10,8 @@ import {
   BadRequestException,
   HttpCode,
   HttpStatus,
+  HttpException,
+  InternalServerErrorException,
   UseGuards,
   Inject,
 } from '@nestjs/common';
@@ -52,8 +54,13 @@ export class PartnerController {
       const created = await this.partnerService.create(partner);
       return created.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) throw new BadRequestException(error.message);
-      throw new BadRequestException('Unknown error while creating partner');
+      throw new InternalServerErrorException(
+        'Unknown error while creating partner',
+      );
     }
   }
 
@@ -78,8 +85,13 @@ export class PartnerController {
       const updated = await this.partnerService.update(partnerToUpdate);
       return updated.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) throw new BadRequestException(error.message);
-      throw new BadRequestException('Unknown error while updating partner');
+      throw new InternalServerErrorException(
+        'Unknown error while updating partner',
+      );
     }
   }
 
@@ -104,8 +116,13 @@ export class PartnerController {
       const updated = await this.partnerService.update(partnerToUpdate);
       return updated.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) throw new BadRequestException(error.message);
-      throw new BadRequestException('Unknown error while patching partner');
+      throw new InternalServerErrorException(
+        'Unknown error while patching partner',
+      );
     }
   }
 
@@ -123,8 +140,13 @@ export class PartnerController {
       await this.partnerService.delete(id);
       return { message: `Partner ${id} deleted successfully.` };
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) throw new BadRequestException(error.message);
-      throw new BadRequestException('Unknown error while deleting partner');
+      throw new InternalServerErrorException(
+        'Unknown error while deleting partner',
+      );
     }
   }
 
@@ -147,8 +169,13 @@ export class PartnerController {
       const partners = await this.partnerService.getAll();
       return partners.map((p) => p.toJSON());
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) throw new BadRequestException(error.message);
-      throw new BadRequestException('Unknown error while fetching partners');
+      throw new InternalServerErrorException(
+        'Unknown error while fetching partners',
+      );
     }
   }
 }

@@ -11,6 +11,8 @@ import {
   HttpCode,
   HttpStatus,
   BadRequestException,
+  HttpException,
+  InternalServerErrorException,
   UseGuards,
   Inject,
 } from '@nestjs/common';
@@ -52,10 +54,15 @@ export class ActionController {
       const created = await this.actionService.create(action);
       return created.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while creating action');
+      throw new InternalServerErrorException(
+        'Unknown error while creating action',
+      );
     }
   }
 
@@ -77,10 +84,15 @@ export class ActionController {
       const updated = await this.actionService.update(actionToUpdate);
       return updated.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while updating action');
+      throw new InternalServerErrorException(
+        'Unknown error while updating action',
+      );
     }
   }
 
@@ -102,10 +114,15 @@ export class ActionController {
       const updated = await this.actionService.update(actionToUpdate);
       return updated.toJSON();
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while patching action');
+      throw new InternalServerErrorException(
+        'Unknown error while patching action',
+      );
     }
   }
 
@@ -123,10 +140,15 @@ export class ActionController {
       await this.actionService.delete(id);
       return { message: `Action ${id} deleted successfully.` };
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while deleting action');
+      throw new InternalServerErrorException(
+        'Unknown error while deleting action',
+      );
     }
   }
 
@@ -174,10 +196,15 @@ export class ActionController {
       });
       return actions.map((a) => a.toJSON());
     } catch (error: unknown) {
+      if (error instanceof HttpException) {
+        throw error;
+      }
       if (error instanceof Error) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unknown error while fetching actions');
+      throw new InternalServerErrorException(
+        'Unknown error while fetching actions',
+      );
     }
   }
 
