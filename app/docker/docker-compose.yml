@@ -29,6 +29,8 @@ services:
     ports:
       - "3001:3001"
       - "5555:5555" # prisma studio
+    volumes:
+      - ../backend/uploads:/app/uploads
     command:
       - sh
       - -c
@@ -56,6 +58,7 @@ services:
     volumes:
       - ../backend:/app
       - /app/node_modules
+      - ../backend/uploads:/app/uploads
     command:
       - sh
       - -c
