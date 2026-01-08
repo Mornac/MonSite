@@ -1,99 +1,35 @@
 import { PrismaClient, ManualStatisticType, Role } from '@prisma/client';
-import bcrypt from 'bcryptjs';
-
 const prisma = new PrismaClient();
 
 async function main(): Promise<void> {
   console.log('🌱 Seeding database...');
 
-  // ---- ADMIN USER ----
-  const adminEmail = 'admin@example.com';
-  const existingAdmin = await prisma.user.findUnique({
-    where: { email: adminEmail },
-  });
+  // ---- ADMIN USERS (GOOGLE AUTH ONLY) ----
+  const adminEmails = [
+    'fariza.souilah@gmail.com',
+    'beautyzafira@gmail.com',
+    'hugo.chilemme@gmail.com',
+    'imornac@gmail.com',
+    'jeffrey-31@hotmail.fr',
+  ];
 
-  if (!existingAdmin) {
-    const hashedPassword = await bcrypt.hash('ChangeMe123!', 10);
-
-    await prisma.user.create({
-      data: {
-        email: adminEmail,
-        role: Role.ADMIN,
-        credentials: {
-          create: {
-            password: {
-              create: {
-                passwordHash: hashedPassword,
-              },
-            },
-          },
-        },
-      },
+  for (const email of adminEmails) {
+    const existingAdmin = await prisma.user.findUnique({
+      where: { email },
     });
 
-    console.log('✅ Created admin user with credentials');
-  } else {
-    console.log('↩️  Admin user already exists');
-  }
-
-  // ---- ADMIN2 USER ----
-  const admin2Email = 'jeffrey-31@hotmail.fr';
-  const existingAdmin2 = await prisma.user.findUnique({
-    where: { email: admin2Email },
-  });
-
-  if (!existingAdmin2) {
-    const hashedPassword = await bcrypt.hash('coucoujeff', 10);
-
-    await prisma.user.create({
-      data: {
-        email: admin2Email,
-        role: Role.ADMIN,
-        credentials: {
-          create: {
-            password: {
-              create: {
-                passwordHash: hashedPassword,
-              },
-            },
-          },
+    if (!existingAdmin) {
+      await prisma.user.create({
+        data: {
+          email,
+          role: Role.ADMIN,
         },
-      },
-    });
+      });
 
-    console.log('✅ Created admin2 user with credentials');
-  } else {
-    console.log('↩️  Admin2 user already exists');
-  }
-
-  // ---- ADMIN3 USER ----
-  const admin3Email = 'imornac@gmail.com';
-  const existingAdmin3 = await prisma.user.findUnique({
-    where: { email: admin3Email },
-  });
-
-  if (!existingAdmin3) {
-    const hashedPassword = await bcrypt.hash('coucouingrid', 10);
-
-    await prisma.user.create({
-      data: {
-        email: admin3Email,
-        role: Role.ADMIN,
-        credentials: {
-          create: {
-            password: {
-              create: {
-                passwordHash: hashedPassword,
-              },
-            },
-          },
-        },
-      },
-    });
-
-    console.log('✅ Created admin3 user with credentials');
-  } else {
-    console.log('↩️  Admin3 user already exists');
+      console.log(`✅ Created admin user: ${email}`);
+    } else {
+      console.log(`↩️  Admin user already exists: ${email}`);
+    }
   }
 
   // ---- MANUAL STATISTICS ----
