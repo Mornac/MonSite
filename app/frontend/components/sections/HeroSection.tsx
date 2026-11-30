@@ -50,8 +50,8 @@ export default function HeroSection() {
         <div className="flex flex-col items-center mb-6">
           <div className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-64 md:h-64 mb-4">
             <Image
-              src="/logozafira.png"
-              alt="Logo Zafira"
+              src="/ingrid-imo-avatar.png"
+              alt="Avatar d’Ingrid IMO"
               fill
               priority
               sizes="(max-width: 640px) 160px, (max-width: 768px) 224px, 256px"

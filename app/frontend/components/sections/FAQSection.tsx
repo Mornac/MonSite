@@ -6,9 +6,9 @@ import FAQSectionAccordion from '../uiStyled/faq-section-accordion';
 export default function FAQSection() {
   const faqItems = [
     {
-      question: "Qu'est-ce que Zafira Vestiaire Solidaire ?",
+      question: "Qu'est-ce qu'Ingrid IMO ?",
       answer:
-        "Zafira Vestiaire Solidaire est une association loi 1901 qui accompagne les personnes en insertion professionnelle à travers la valorisation de l'image de soi.",
+        "Ingrid IMO est une association loi 1901 qui accompagne les personnes en insertion professionnelle à travers la valorisation de l'image de soi.",
     },
     {
       question: "Comment puis-je devenir bénévole ?",

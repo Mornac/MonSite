@@ -37,7 +37,7 @@ export default function MerciSection() {
           </p>
           <h2 className="text-3xl font-semibold">Une aventure collective</h2>
           <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Parce que rien d’important ne se réalise seul, Zafira Solidaire souhaite remercier
+            Parce que rien d’important ne se réalise seul, Ingrid IMO souhaite remercier
             celles et ceux qui ont rendu ce site possible.
           </p>
         </div>

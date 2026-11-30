@@ -1,6 +1,6 @@
 'use client';
 
-import {HeartHandshake} from 'lucide-react';
+import Image from 'next/image';
 import {useAuth} from '@/lib/hooks/useAuth';
 import MobileMenu from './MobileMenu';
 import LoginDialog from '../uiStyled/LoginDialog';
@@ -46,13 +46,17 @@ export default function Navbar() {
   return (
     <nav className="w-full px-6 py-4 flex items-center justify-between bg-bg shadow-md">
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-          <HeartHandshake className="w-4 h-4 text-white" />
+        <div className="relative w-10 h-10 overflow-hidden rounded-full">
+          <Image
+            src="/ingrid-imo-avatar.png"
+            alt="Avatar d’Ingrid IMO"
+            fill
+            priority
+            sizes="40px"
+            className="object-cover"
+          />
         </div>
-        <div className="flex flex-col leading-tight">
-          <h1 className="font-heading text-xl text-text">Zafira</h1>
-          <p className="text-primary text-xs font-medium">Solidaire</p>
-        </div>
+        <h1 className="font-heading text-xl text-text whitespace-nowrap">Ingrid IMO</h1>
       </div>
 
       {/* Desktop navigation */}

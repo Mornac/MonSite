@@ -46,7 +46,7 @@ export default function MissionSection() {
           </p>
 
           <p className="mb-8">
-            Zafira Vestiaire Solidaire agit pour redonner confiance, dignité et
+            Ingrid IMO agit pour redonner confiance, dignité et
             opportunités à travers des actions concrètes : ateliers d’image,
             accompagnement individuel et partenariats durables.
           </p>

@@ -13,7 +13,7 @@ async function bootstrap() {
   app.setGlobalPrefix(globalPrefix);
   const config = new DocumentBuilder()
     .setTitle('Coucou Ingrid API')
-    .setDescription('Documentation de l’API Zafira')
+    .setDescription('Documentation de l’API Ingrid IMO')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

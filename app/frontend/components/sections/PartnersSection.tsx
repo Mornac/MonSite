@@ -117,7 +117,7 @@ export default function PartnersSection() {
       {/* Final card */}
       <div className="bg-pink-500 text-white rounded-xl p-10 text-center max-w-3xl mx-auto shadow-lg mt-16">
         <h3 className="text-2xl font-bold mb-4">
-          Devenez partenaire ou donateur de Zafira Vestiaire Solidaire
+          Devenez partenaire ou donateur d’Ingrid IMO
         </h3>
         <p className="mb-6">
           Vous souhaitez donner de la visibilité à votre engagement sur notre site ?

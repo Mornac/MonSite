@@ -2,7 +2,7 @@
 import Image from "next/image";
 
 export const metadata = {
-  title: "Partenaires | Zafira",
+  title: "Partenaires | Ingrid IMO",
   description: "Découvrez nos partenaires et collaborations.",
 };
 
@@ -12,7 +12,7 @@ export default function PartnersPage() {
       <h1>Nos partenaires</h1>
       <p>
         Bienvenue sur la page de nos partenaires. Cette section présente les
-        collaborations et alliances de Zafira.
+        collaborations et alliances d’Ingrid IMO.
       </p>
 
       <section style={{ marginTop: "2rem" }}>

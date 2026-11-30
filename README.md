@@ -1,143 +1,143 @@
-# ⭐ Zafira Solidaire
+# <img src="app/frontend/public/ingrid-imo-avatar.png" alt="Avatar d’Ingrid IMO" width="48" /> Ingrid IMO
 
-## 💡 Presentation & Brainstorming
+## 💡 Présentation et réflexion initiale
 
-🔗 **Project Name**: Zafira Solidaire
+🔗 **Nom du projet** : Ingrid IMO
 
-- **Objective:**
+- **Objectif :**
 
-Provide visibility and simple tools for the Zafira Solidaire association to showcase its actions, attract new members, highlight its funders (town halls, Pôle emploi, institutions), and present professional services.
+Donner de la visibilité à Ingrid IMO grâce à des outils simples pour présenter ses actions, attirer de nouveaux membres, mettre en valeur ses financeurs (mairies, Pôle emploi et institutions) et présenter ses services professionnels.
 
-- **Target Audience:**
+- **Public cible :**
 
-Local authorities, potential partners, beneficiaries, donors.
+Collectivités locales, partenaires potentiels, bénéficiaires et donateurs.
 
-- **Value Proposition:**
-A clear showcase of the association with its missions and activities, including calls-to-action for the public and funders.
+- **Proposition de valeur :**
+Un site vitrine clair pour présenter les missions et les activités de l’association, avec des invitations à agir destinées au public et aux financeurs.
 
-- **More Details:**
+- **Pour aller plus loin :**
 
-For brainstorming and concept design, see the PDF: [Stage 1 – Brainstorming](https://github.com/JeffToken31/Portfolio-project-Zafira/blob/main/stage1/Portfolio-stage1-Zafira.pdf)
+Pour découvrir la réflexion initiale et le concept, consultez le document PDF : [Étape 1 – Réflexion initiale](https://github.com/Mornac/MonSite/blob/main/stage1/Portfolio-stage1-Zafira.pdf)
 
-## 📜 Project Charter
+## 📜 Charte du projet
 
-A condensed overview of the Project Charter. For full details, see the dedicated document:
+Voici un aperçu synthétique de la charte du projet. Pour en consulter tous les détails, référez-vous au document dédié :
 
-[Stage 2 – Project Charter](https://github.com/JeffToken31/Portfolio-project-Zafira/blob/main/stage2/stage2.pdf)
+[Étape 2 – Charte du projet](https://github.com/Mornac/MonSite/blob/main/stage2/stage2.pdf)
 
-- **Objective (SMART):**
+- **Objectifs (SMART) :**
 
-  1. Attract at least 3 institutional funders.
-  2. Implement a counter for beneficiaries and clothing donations (functional by 07/11/2025).
-  3. Create an activities section (articles, calendar, event registrations).
+  1. Attirer au moins trois financeurs institutionnels.
+  2. Mettre en place des compteurs pour les bénéficiaires et les dons de vêtements (fonctionnels au 07/11/2025).
+  3. Créer une section consacrée aux activités (articles, calendrier et inscriptions aux événements).
 
-- **Stakeholders & Roles:**
+- **Parties prenantes et rôles :**
 
-  - Internal: project team (PM, devs, UI/UX, QA, doc manager).
+  - En interne : équipe projet (gestion de projet, développement, UI/UX, assurance qualité et documentation).
 
-  - External: administrators, beneficiaries, sponsors, donors, visitors.
+  - En externe : administrateurs, bénéficiaires, mécènes, donateurs et visiteurs.
 
-  - Third-party services: HelloAsso (donations), Weezevent (event management).
+  - Services tiers : HelloAsso (dons) et Weezevent (gestion des événements).
 
-- **Scope:**
+- **Périmètre :**
 
-  ✅ Public website, dashboard, member access, donations, sponsor logos.
+  ✅ Site public, tableau de bord, accès des membres, dons et logos des partenaires.
 
-  ❌ Mobile app, advanced analytics, donation marketplace, founder’s paid catalog.
+  ❌ Application mobile, analyses avancées, place de marché des dons et catalogue payant de la fondatrice.
 
-- **Risks:**
+- **Risques :**
 
-  - Tight deadlines, dependency on content delivery, external API complexity, team’s limited experience with Next/Nest.
+  - Délais serrés, dépendance à la livraison des contenus, complexité des API externes et expérience limitée de l’équipe avec Next.js et NestJS.
 
-  - Mitigation: prioritize MVP features, clear communication, tutor support, testing & backups.
+  - Mesures d’atténuation : prioriser les fonctionnalités du MVP, communiquer clairement, s’appuyer sur l’accompagnement du tuteur, tester et effectuer des sauvegardes.
 
-- **High-Level Plan:**
+- **Calendrier prévisionnel :**
 
-  - Stage 1: Brainstorming
+  - Étape 1 : réflexion initiale
 
-  - Stage 2: Project Charter
+  - Étape 2 : charte du projet
 
-  - Stage 3: Technical Documentation (Weeks 5–6)
+  - Étape 3 : documentation technique (semaines 5 à 6)
 
-  - Stage 4: MVP Development (Weeks 7–10)
+  - Étape 4 : développement du MVP (semaines 7 à 10)
 
-  - Stage 5: Closure & Presentation (Weeks 11–12)
+  - Étape 5 : clôture et présentation (semaines 11 à 12)
 
-## 🚀 MVP & Main Features
+## 🚀 MVP et principales fonctionnalités
 
-- **Homepage**
+- **Page d’accueil**
 
-  - Association presentation: mission, objectives, values.
+  - Présentation de l’association : mission, objectifs et valeurs.
 
-  - Blog: preview of the last 2 articles with link to the full blog.
+  - Blog : aperçu des deux derniers articles et lien vers l’ensemble du blog.
 
-  - Workshops: preview with link to detailed catalog.
+  - Ateliers : aperçu et lien vers le catalogue détaillé.
 
-  - About: preview with link to the founder’s professional catalog.
+  - À propos : aperçu et lien vers le catalogue professionnel de la fondatrice.
 
-  - Events: institution-funded events, updatable via the dashboard.
+  - Événements : activités financées par des institutions et modifiables depuis le tableau de bord.
 
-  - Key counters: number of beneficiaries, kilograms of collected clothing (managed via dashboard).
+  - Indicateurs clés : nombre de bénéficiaires et kilogrammes de vêtements collectés, gérés depuis le tableau de bord.
 
-  - Funders and donors logos: message “To appear, contact the president”.
+  - Logos des financeurs et donateurs : message « Pour apparaître sur le site, contactez la présidente ».
 
-- **Administrator Dashboard**
-  - Blog and article management.
+- **Tableau de bord administrateur**
+  - Gestion du blog et des articles.
 
-  - Workshops and events updates.
+  - Mise à jour des ateliers et des événements.
 
-  - Add/Edit counters.
+  - Ajout et modification des compteurs.
 
-  - Manage messages for partner and donor logos.
+  - Gestion des messages liés aux logos des partenaires et des donateurs.
 
-  - Validate beneficiary member accounts.
+  - Validation des comptes des bénéficiaires.
 
-  - Simple tracking of member logins and interactions.
+  - Suivi simplifié des connexions et des interactions des membres.
 
-- **Beneficiary Members Access**
-  - Mandatory account creation validated by the administrator.
-  - Access to event calendar and key information.
-  - Ability to post testimonials.
+- **Espace des bénéficiaires**
+  - Création obligatoire d’un compte, soumis à la validation de l’administrateur.
+  - Accès au calendrier des événements et aux informations essentielles.
+  - Possibilité de publier des témoignages.
 
-- **Professional Catalog Access**
-  - Link to founder’s personal paid catalog (separate from the association).
+- **Accès au catalogue professionnel**
+  - Lien vers le catalogue payant personnel de la fondatrice, distinct de l’association.
 
-- **Donors**
-  - No account required.
+- **Donateurs**
+  - Aucun compte nécessaire.
 
-  - Direct link to Hello Asso for donations.
+  - Lien direct vers HelloAsso pour effectuer un don.
 
-## 🛠️ Tech Stack
+## 🛠️ Technologies utilisées
 
-| Technology            | Purpose / Justification |
+| Technologie            | Rôle / justification |
 | ----------------------| ------------------------- |
-| Frontend: Next.js     | Fast, SEO-friendly, reusable components           |
-| Backend: Nest.js      | Modular and scalable architecture           |
-| Database: PostgreSQL  | Reliable relational database           |
-| Versioning: GitHub      | Efficient collaboration and project versioning          |
-| Containerization: Docker & Docker Compose      | Ensure identical development & deployment environments          |
+| Frontend : Next.js     | Application rapide, optimisée pour le référencement et composants réutilisables |
+| Backend : NestJS      | Architecture modulaire et évolutive |
+| Base de données : PostgreSQL  | Base de données relationnelle fiable |
+| Versionnement : GitHub      | Collaboration et gestion des versions du projet |
+| Conteneurisation : Docker et Docker Compose      | Environnements de développement et de déploiement identiques |
 
-## 👥 User Types
+## 👥 Types d’utilisateurs
 
-- **Administrator:** full access to dashboard, account validation, content management, statistics tracking.
+- **Administrateur** : accès complet au tableau de bord, validation des comptes, gestion des contenus et suivi des statistiques.
 
-- **Beneficiary Members:** access to information, calendar, ability to post testimonials.
+- **Membres bénéficiaires** : accès aux informations et au calendrier, avec la possibilité de publier des témoignages.
 
-- **Partners / Funders:** no account needed, visibility on showcase and logos via president contact.
+- **Partenaires et financeurs** : aucun compte nécessaire ; leur logo peut être affiché après prise de contact avec la présidente.
 
-- **Donors:** no account required, direct access to donation link.
+- **Donateurs** : aucun compte nécessaire ; accès direct au lien de don.
 
-## 📘 Technical Documentation (summary)
+## 📘 Documentation technique (résumé)
 
-Stage 3 translates project objectives into a concrete technical blueprint for the MVP.  
-This concise summary highlights the outputs produced during the stage: prioritized user stories and mockups, a high-level system architecture and layer overview, component and class diagrams, database schema (ERD), sequence diagrams for key flows, API specifications (internal and external), and SCM & QA plans.  
+L’étape 3 traduit les objectifs du projet en une conception technique concrète pour le MVP.
+Ce résumé présente les principaux livrables de cette étape : récits utilisateurs priorisés et maquettes, architecture générale et couches du système, diagrammes de composants et de classes, schéma de base de données (ERD), diagrammes de séquence des principaux parcours, spécifications des API internes et externes, ainsi que plans de gestion du code source et d’assurance qualité.
 
-These materials form the technical reference for development and help ensure the project is scalable, maintainable and aligned with stakeholders.  
-👉 For the full technical documentation, see: [stage3/README.md](https://github.com/JeffToken31/Portfolio-project-Zafira/blob/main/stage3/README.md)
+Ces documents servent de référence technique au développement et contribuent à garantir que le projet reste évolutif, maintenable et conforme aux attentes des parties prenantes.
+👉 Pour consulter toute la documentation technique, rendez-vous sur [stage3/README.md](https://github.com/Mornac/MonSite/blob/main/stage3/README.md).
 
-## 🏗️ Architecture & Quick Setup
+## 🏗️ Architecture et démarrage rapide
 
-### Folder Structure
+### Structure des dossiers
 
 ``` bash
 .
@@ -154,47 +154,47 @@ These materials form the technical reference for development and help ensure the
 └── stage5
 ```
 
-### Main Docker Commands
+### Principales commandes Docker
 
-- Start all containers app/docker/:
+- Démarrer tous les conteneurs depuis `app/docker/` :
 
   `sudo docker-compose up -d`
 
-- Stop and remove all containers, images, and volumes:
+- Arrêter et supprimer tous les conteneurs, images et volumes :
 
   `sudo docker-compose down --rmi all --volumes --remove-orphans`
 
-- Check container status:
+- Vérifier l’état des conteneurs :
 
   `sudo docker-compose ps`
 
-- Connect to backend container (for tests or commands):
+- Ouvrir un shell dans le conteneur backend (pour exécuter des tests ou des commandes) :
 
   `sudo docker-compose exec backend sh`
 
-## 🏁 Getting Started
+## 🏁 Pour commencer
 
-1. Clone this repository:
+1. Cloner ce dépôt :
 
-    - `git clone https://github.com/JeffToken31/Portfolio-project-Zafira`
+    - `git clone https://github.com/Mornac/MonSite.git`
 
-2. Copy environment variables:
+2. Copier le fichier des variables d’environnement :
 
     - `cp .env.example .env`
 
-3. Start all containers:
+3. Démarrer tous les conteneurs :
 
     - `sudo docker-compose up -d`
 
-4. Access:
+4. Accéder aux services :
 
-   - Frontend: <http://localhost:3000>
+   - Frontend : <http://localhost:3000>
 
-   - Backend: <http://localhost:3001>
+   - Backend : <http://localhost:3001>
 
-   - Adminer (DB): <http://localhost:8080>
+   - Adminer (base de données) : <http://localhost:8080>
 
-## 🧑‍🏫 Authors
+## 🧑‍🏫 Auteurs
 
 👨‍💻 Ingrid Mornac: <https://github.com/Mornac>
 

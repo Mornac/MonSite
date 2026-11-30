@@ -14,13 +14,13 @@ export async function generateMetadata({params}: BlogSlugPageProps) {
 
     if (!blog) {
       return {
-        title: 'Article introuvable | Zafira Vestiaire Solidaire',
+        title: 'Article introuvable | Ingrid IMO',
         description: 'Cet article n’existe pas ou a été supprimé.',
       };
     }
 
     return {
-      title: `${blog.title} | Zafira Vestiaire Solidaire`,
+      title: `${blog.title} | Ingrid IMO`,
       description:
         blog.content?.slice(0, 160) || 'Découvrez un nouvel article inspirant.',
       openGraph: {
@@ -46,7 +46,7 @@ export async function generateMetadata({params}: BlogSlugPageProps) {
     };
   } catch {
     return {
-      title: 'Erreur | Zafira Vestiaire Solidaire',
+      title: 'Erreur | Ingrid IMO',
       description: 'Impossible de charger les métadonnées de cet article.',
     };
   }

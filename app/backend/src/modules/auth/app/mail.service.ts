@@ -21,7 +21,7 @@ export class MailService {
     const frontend = process.env.FRONTEND_URL;
     const verificationUrl = `${frontend}/auth/verify-email?token=${encodeURIComponent(token)}`;
     const fromEmail = process.env.EMAIL_FROM ?? 'no-reply@zafirasolidaire.org';
-    const fromName = process.env.EMAIL_FROM_NAME ?? 'Zafira Solidaire';
+    const fromName = process.env.EMAIL_FROM_NAME ?? 'Ingrid IMO';
     const replyToEmail = process.env.EMAIL_REPLY_TO;
 
     const payload = {
@@ -69,7 +69,7 @@ export class MailService {
     const frontend = process.env.FRONTEND_URL;
     const resetUrl = `${frontend}/auth/reset-password?token=${encodeURIComponent(token)}`;
     const fromEmail = process.env.EMAIL_FROM ?? 'no-reply@zafirasolidaire.org';
-    const fromName = process.env.EMAIL_FROM_NAME ?? 'Zafira Solidaire';
+    const fromName = process.env.EMAIL_FROM_NAME ?? 'Ingrid IMO';
     const replyToEmail = process.env.EMAIL_REPLY_TO;
 
     const html = `

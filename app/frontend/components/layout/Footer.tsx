@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 justify-center items-center text-center sm:text-left">
           <div>
-            <h3 className="font-bold text-lg mb-4">Zafira Vestiaire Solidaire</h3>
+            <h3 className="font-bold text-lg mb-4">Ingrid IMO</h3>
             <p>Association loi 1901</p>
             <p>
               Depuis 2022, nous accompagnons les personnes en insertion
@@ -163,7 +163,7 @@ export default function Footer() {
         {/* --- Bas du footer --- */}
         <div className="mt-8 border-t border-gray-300 pt-6 text-sm text-gray-500">
           <p className="text-center mb-4">
-            © {new Date().getFullYear()} Zafira Vestiaire Solidaire — Tous droits
+            © {new Date().getFullYear()} Ingrid IMO — Tous droits
             réservés.
           </p>
 

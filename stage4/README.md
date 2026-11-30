@@ -1,4 +1,4 @@
-# 💫 ZAFIRA SOLIDAIRE – MVP DEVELOPMENT AND EXECUTION
+# 💫 INGRID IMO – MVP DEVELOPMENT AND EXECUTION
 
 ## 🗂️Summary
 * [🗓️1. Planning and Sprint Definition](#️1-planning-and-sprint-definition)  
@@ -128,7 +128,7 @@ As a team project, progress was tracked collaboratively through **daily meetings
 - **Continuous refactoring** and backend–frontend alignment.
 
 ### 🧭Example Git Flow
-![Example of an Issue](https://raw.githubusercontent.com/JeffToken31/Portfolio-project-Zafira/dev/app/frontend/public/GitFlow%20example.png)
+![Example of an Issue](https://raw.githubusercontent.com/Mornac/MonSite/dev/app/frontend/public/GitFlow%20example.png)
 
 Each merge into the main branch was followed by:
 - Manual testing with **Postman**
@@ -204,7 +204,7 @@ npx prisma migrate deploy
 
 ## 🧩Conclusion
 
-The Zafira Solidaire MVP established a strong foundation for the platform with:  
+The Ingrid IMO MVP established a strong foundation for the platform with:
 - A robust hexagonal architecture  
 - Secure and reliable authentication  
 - A smooth, SEO-optimized frontend experience

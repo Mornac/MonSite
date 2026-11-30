@@ -37,7 +37,7 @@ export default function BlogSectionCard({
           />
         ) : (
           <Image
-            src={normalizedImage || '/logozafira.png'}
+            src={normalizedImage || '/ingrid-imo-avatar.png'}
             alt={title}
             fill
             className="object-cover rounded-t-2xl"

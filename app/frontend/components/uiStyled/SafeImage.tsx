@@ -10,7 +10,7 @@ type SafeImageProps = Omit<ImageProps, 'src'> & {
 
 export default function SafeImage({
   src,
-  fallbackSrc = '/logozafira.png',
+  fallbackSrc = '/ingrid-imo-avatar.png',
   onError,
   alt,
   ...rest

@@ -17,7 +17,7 @@ export default function ActionSectionCard({
   image,
   link,
 }: ActionCardProps) {
-  const normalizedImage = image || '/logozafira.png';
+  const normalizedImage = image || '/ingrid-imo-avatar.png';
   const isVideo = /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(normalizedImage);
 
   return (
